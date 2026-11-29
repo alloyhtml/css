@@ -18,7 +18,10 @@ $sizes-percentage: (
 
   // Viewport width and height utilities
   .width-100v#{$breakpoint} { width: 100vw } // Full viewport width
-  .height-100v#{$breakpoint} { height: 100vh } // Full viewport height
+  // The heights use 100dvh, the height a phone shows between its toolbars
+  // (100vh runs on behind them, so a full-height page scrolls a little);
+  // 100vh first, for a browser without dvh.
+  .height-100v#{$breakpoint} { height: 100vh; height: 100dvh } // Full viewport height
 
   // Auto width and height utilities
   .width-auto#{$breakpoint} { width: auto } // Width auto utility
@@ -38,9 +41,9 @@ $sizes-percentage: (
 
   // Additional viewport-relative min/max utilities
   .min-width-100v#{$breakpoint} { min-width: 100vw } // Minimum width set to viewport width
-  .min-height-100v#{$breakpoint} { min-height: 100vh } // Minimum height set to viewport height
+  .min-height-100v#{$breakpoint} { min-height: 100vh; min-height: 100dvh } // Minimum height set to viewport height
   .max-width-100v#{$breakpoint} { max-width: 100vw } // Maximum width set to viewport width
-  .max-height-100v#{$breakpoint} { max-height: 100vh } // Maximum height set to viewport height
+  .max-height-100v#{$breakpoint} { max-height: 100vh; max-height: 100dvh } // Maximum height set to viewport height
 }
 
 // Squares, icon sizes and the one fixed height the kit designs with (24px:
