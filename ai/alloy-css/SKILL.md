@@ -46,7 +46,9 @@ yet: a modal, a menu, tabs, a form field.
    colour or font is a brand value (see Themes & Brands). CSS of your own
    is only for what inline can't do (a media query, `:hover` on a child,
    `::before`), in the page's `<style>` block, on elements and attributes,
-   never a new class.
+   never a new class. Start every selector at a data attribute on the
+   part's root (`[data-tree] li`), so the rules reach nothing else on the
+   page.
 7. **No state classes.** There is no `.active`. A current link swaps
    utilities in the markup (`text-primary-1` instead of `text-secondary`)
    and carries `aria-current="page"`.

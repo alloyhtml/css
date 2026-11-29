@@ -761,6 +761,8 @@ Has breakpoint versions (-lg, -md, -sm, -xs).
 | .text-ellipsis / .text-ellipsis-2 / .text-ellipsis-3 | Text cut to one, two or three lines, ending in an ellipsis. |
 | .font-style-italic / .font-style-normal | Italic / upright. |
 | .font-family-serif | The serif face that ships with the kit. |
+| .font-family-mono | The system's monospace (--font-family-mono), for an id or value outside a <code>. |
+| .text-tabular | Digits of one width, so numbers line up down a table's column. |
 
 ```html
 <p class="text-center text-uppercase font-weight-600 margin-bottom-4">Centered, uppercase, semi-bold</p>
@@ -1278,6 +1280,7 @@ A dialog over the page, built on <dialog>. A button opens it; Esc, a click outsi
 |---|---|
 | <dialog id="filters" closedby="any"> | The dialog. closedby="any" lets a click outside close it. |
 | .dialog | The dialog: clears the browser's own border, padding and colours, so your classes decide the look. |
+| .dialog-end | With .dialog: a side panel docked to the right at full height, 400px wide (--dialog-width), sliding in from the side; full screen on a phone. Put a .flex .flex-column .height-100 inside, its middle .grow-1 .overflow-y-auto, so the header and buttons stay put (a display class on the dialog itself would show it while closed). |
 | commandfor="filters" command="show-modal" | The button that opens it. |
 | commandfor="filters" command="close" | A button inside it that closes it. |
 
@@ -1291,6 +1294,25 @@ A dialog over the page, built on <dialog>. A button opens it; Esc, a click outsi
 ```
 
 On a phone a full-height sheet reads better: add .rounded-0-xs, .height-100-xs and .width-100-xs to the dialog.
+
+A side panel (filters, a form beside a list):
+
+```html
+<button type="button" commandfor="docs-panel" command="show-modal" class="button bg-surface border-subtle text-primary padding-x-16">Filters</button>
+<dialog id="docs-panel" closedby="any" aria-labelledby="docs-panel-title" class="dialog dialog-end bg-raised">
+  <div class="flex flex-column height-100">
+    <div class="flex flex-items-center flex-justify-between padding-x-20 padding-y-16 border-bottom border-subtle">
+      <div id="docs-panel-title" class="h6 font-weight-600 text-primary">Filters</div>
+      <button type="button" commandfor="docs-panel" command="close" aria-label="Close" class="button button-sm bg-transparent border-transparent text-muted"><i class="material-icons icon-20" aria-hidden="true">close</i></button>
+    </div>
+    <div class="grow-1 overflow-y-auto padding-20 text-body-2 text-secondary">The fields scroll here; the header and the buttons stay.</div>
+    <div class="flex flex-justify-end flex-gap-8 padding-x-20 padding-y-16 border-top border-subtle">
+      <button type="button" commandfor="docs-panel" command="close" class="button bg-transparent border-transparent text-primary padding-x-16">Cancel</button>
+      <button type="button" commandfor="docs-panel" command="close" class="button bg-primary-1 border-primary-1 text-white padding-x-16">Apply</button>
+    </div>
+  </div>
+</dialog>
+```
 
 ### Drawer & Menu
 
@@ -1557,6 +1579,7 @@ A small label under an icon-only button or link, saying what it does, while a po
 |---|---|
 | .tooltip | An icon-only button or link with an aria-label: it shows its .tip under it, centred. |
 | .tip | A span inside it with the words, aria-hidden (the label already names the button). Its look is utilities: background, text, padding, corners, a border or shadow. |
+| .tooltip-down | With .tooltip: the tip under it, the default, named. |
 | .tooltip-up | With .tooltip: the tip above instead (a table's row actions, where the table's scroll box would cut it off below the last row). |
 | .tooltip-end | With .tooltip: the tip lined up with its right edge (an icon at the right of a header, so it stays on screen). |
 

@@ -9,6 +9,7 @@
 //     <span class="tip bg-inverse text-inverse text-body-3 padding-x-8 padding-y-4 rounded-4" aria-hidden="true">Archive</span>
 //   </button>
 //
+// Under it is the default; .tooltip-down says so by name and changes nothing.
 // .tooltip-up shows it above (a table's row actions: below the last row it
 // would be cut off by the table's scroll box); .tooltip-end lines it up with
 // the right edge (an icon at the right of a header, so it stays on screen).
@@ -29,6 +30,10 @@
   display: none;
   white-space: nowrap;
   pointer-events: none;
+}
+// The default, by name: people (and their AIs) reach for it.
+.tooltip-down > .tip {
+  top: calc(100% + 6px);
 }
 .tooltip-up > .tip {
   top: auto;

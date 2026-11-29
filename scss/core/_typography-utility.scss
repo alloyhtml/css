@@ -96,6 +96,17 @@
   font-family: var(--font-family-serif);
 }
 
+// The code face (an order id, a hex value, a key) outside a <code>, from
+// --font-family-mono.
+.font-family-mono {
+  font-family: var(--font-family-mono);
+}
+
+// Digits of one width, so numbers line up down a table's column.
+.text-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
 .font-style-italic { font-style: italic }
 .font-style-normal { font-style: normal }
 

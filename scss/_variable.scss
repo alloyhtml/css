@@ -257,6 +257,9 @@ $semantic-colors: map-merge(
   // The serif for mastheads and editorial names. Not bundled either; point
   // this at any serif to swap it.
   --font-family-serif: 'Merriweather', Georgia, serif;
+  // The code face, for ids and values outside <code> (.font-family-mono):
+  // the system's own monospace, so nothing extra to load.
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   // Focus ring. Its own token rather than the brand, and deliberately not a
   // member of $semantic-backgrounds/-borders/-text: those maps each generate a
