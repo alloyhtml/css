@@ -82,10 +82,14 @@ Each product page links its brand file, assets/css/brands/<name>.css (cedar-heal
   --font-family-heading: 'Merriweather', Georgia, serif;
   --font-family-base: 'Plus Jakarta Sans', system-ui, sans-serif;
 
-  /* Fields and buttons: their corner radius (999px makes pills). */
-  --control-radius: 12px;
+  /* Fields and buttons: their corners (0 or 4px; 4px is the default)
+     and, if you like, a filled field instead of a white one. */
+  --control-radius: 0;
+  --field-bg: var(--color-bg-base);
 }
 ```
+
+Round is for one thing alone: a hero's search, a single big button, chips, avatars. Anything that repeats (a form's fields, a table's filters, a row of buttons) takes the brand's corners, because twenty round boxes read as a cartoon. A 40px field or button with .rounded-20 is a pill, for that one thing.
 
 Keep white button text readable: at least 4.5:1 against primary-1, about 40% lightness for most hues and darker for green and yellow. Fonts: Plus Jakarta Sans and Merriweather ship in fonts/fonts.css; for another font, add its @font-face there and name it here. --font-family-heading styles the h1 to h6 elements (the .h1 to .h6 classes keep the base font), and --font-family-serif the .font-family-serif class.
 
@@ -833,11 +837,18 @@ No breakpoint versions: the same at every width.
 
 #### Field
 
-One class for every text field, one look with every state drawn: hover (mouse only), focus (the brand edge and a soft ring), invalid, disabled and read-only. Text is 16px, so a phone never zooms in when a field is tapped.
+One class for every text field, one look with every state drawn: a faint edge at rest that darkens under the pointer (mouse only), focus (the brand edge and a soft ring), invalid, disabled (a sunken fill and muted text: the only "can't use this" look) and read-only (shown as plain text, lined up with its label, still selectable). An empty date or time field shows its pattern muted. Text is 16px, so a phone never zooms in when a field is tapped.
 
 | Class | Goes on |
 |---|---|
 | .field | An <input>, a <select> or a <textarea>. A select gets the kit's arrow, a textarea a few lines of height. |
+
+A label sits above its field, lighter than the value it names, so the values are the heaviest text in a form:
+
+```html
+<label for="title" class="block text-body-3 font-weight-500 text-secondary margin-bottom-4">Title</label>
+<input id="title" class="field" value="New menu item">
+```
 
 ```html
 <label for="docs-email" class="block text-body-3 font-weight-600 text-primary margin-bottom-4">Email</label>

@@ -18,7 +18,7 @@
   background-color: transparent;
   border: 1px solid transparent;
 
-  border-radius: var(--button-radius, var(--control-radius, 8px));
+  border-radius: var(--button-radius, var(--control-radius, 4px));
   padding: calc((var(--control-h) - var(--control-lh) - 2px) / 2) 20px;
   font-size: 16px;
   line-height: var(--control-lh);

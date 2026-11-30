@@ -21,10 +21,12 @@
 
   color: var(--field-text, var(--color-text-primary));
   background-color: var(--field-bg, var(--color-bg-raised));
-  // An edge of at least 3:1 against the page, so a field is found by its
-  // shape and not only by its fill.
-  border: 1px solid var(--field-border, var(--color-border-strong));
-  border-radius: var(--control-radius, 8px);
+  // A faint edge, so twenty fields on a page stay calm; it darkens under the
+  // pointer and turns to the brand on focus. (Checkboxes and radios keep the
+  // strong edge: an empty box must be easy to see.) A filled look is one
+  // line: --field-bg: var(--color-bg-base).
+  border: 1px solid var(--field-border, var(--color-border-subtle));
+  border-radius: var(--control-radius, 4px);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
   &::placeholder {
@@ -35,7 +37,7 @@
   // Hover is for a mouse only; touch has no hover.
   @media (hover: hover) {
     &:hover:not(:disabled):not([readonly]):not(:focus) {
-      border-color: var(--field-border-hover, var(--color-text-secondary));
+      border-color: var(--field-border-hover, var(--color-border-strong));
     }
   }
 
@@ -60,15 +62,22 @@
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-red-1) 30%, transparent);
   }
 
+  // Disabled: the one look that says "you can't use this": a sunken fill,
+  // no edge, muted text.
   &:disabled {
     opacity: 1; // for ios
     color: var(--color-text-muted);
     background-color: var(--field-disabled-bg, var(--color-bg-sunken));
-    border-color: var(--color-border-subtle);
+    border-color: transparent;
     cursor: not-allowed;
   }
+  // Read-only: a value to read (and select, and copy), not a locked box: no
+  // fill, no edge, lined up with its label. Focus still shows.
   &[readonly] {
-    background-color: var(--field-disabled-bg, var(--color-bg-sunken));
+    background-color: transparent;
+    border-color: transparent;
+    padding-left: 0;
+    padding-right: 0;
   }
 }
 
@@ -84,7 +93,7 @@
   field-sizing: content;
   resize: vertical;
   // A pill brand (--control-radius: 999px) still gets a box, not a capsule.
-  border-radius: min(var(--control-radius, 8px), 16px);
+  border-radius: min(var(--control-radius, 4px), 16px);
 }
 
 // A file picker draws its own button inside; give it room.
@@ -160,9 +169,11 @@
   }
 }
 
-// A number field shows its arrows all the time, not only on hover (Chrome).
-.field[type=number]::-webkit-inner-spin-button,
-.field[type=number]::-webkit-outer-spin-button {
+// A number field shows its arrows on hover and focus only, so a column of
+// ids and counts stays quiet (Chrome shows them on hover by itself; this
+// keeps them while the field has focus too).
+.field[type=number]:focus::-webkit-inner-spin-button,
+.field[type=number]:focus::-webkit-outer-spin-button {
   opacity: 1;
 }
 
@@ -205,6 +216,13 @@
 }
 :where(input[type=time]).field::-webkit-calendar-picker-indicator {
   background-image: var(--field-clock);
+}
+
+// An empty date or time field shows its pattern (mm/dd/yyyy) muted, like a
+// placeholder, so it doesn't read as filled. It goes by the value the page
+// was sent with, so it reflects the server's value, not live typing.
+:where(input[type=date], input[type=datetime-local], input[type=month], input[type=week], input[type=time]).field:is(:not([value]), [value=""])::-webkit-datetime-edit {
+  color: var(--field-placeholder, var(--color-text-muted));
 }
 
 // A field with no box of its own (.field.field-bare), for a field inside a
@@ -410,7 +428,9 @@
   position: relative;
   cursor: pointer;
   transition: background-color 0.3s;
-  background-color: var(--color-gray-1);
+  // Off: a soft track, so a row of switches doesn't read as the darkest
+  // thing in a form; the thumb's shadow keeps it found.
+  background-color: var(--switch-off, var(--color-border-subtle));
   border-radius: 1000px;
 
   width: 48px;
@@ -422,6 +442,7 @@
   top: 50%; transform: translateY(-50%); // vertically centered absolute
   background-color: var(--color-white);
   border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   transition: left .3s;
   left: 2px;
 
@@ -430,3 +451,7 @@
 }
 .switch input:checked + i { background-color: var(--color-primary-1) }
 .switch input:checked + i::after { left: 26px }
+.switch input:disabled + i {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -239,7 +239,7 @@ html:has(dialog:modal) {
   color: var(--color-text-primary);
   background-color: transparent;
   border: 1px solid transparent;
-  border-radius: var(--button-radius, var(--control-radius, 8px));
+  border-radius: var(--button-radius, var(--control-radius, 4px));
   padding: calc((var(--control-h) - var(--control-lh) - 2px) / 2) 20px;
   font-size: 16px;
   line-height: var(--control-lh);
@@ -305,8 +305,8 @@ html:has(dialog:modal) {
   line-height: var(--control-lh);
   color: var(--field-text, var(--color-text-primary));
   background-color: var(--field-bg, var(--color-bg-raised));
-  border: 1px solid var(--field-border, var(--color-border-strong));
-  border-radius: var(--control-radius, 8px);
+  border: 1px solid var(--field-border, var(--color-border-subtle));
+  border-radius: var(--control-radius, 4px);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .field::placeholder {
@@ -315,7 +315,7 @@ html:has(dialog:modal) {
 }
 @media (hover: hover) {
   .field:hover:not(:disabled):not([readonly]):not(:focus) {
-    border-color: var(--field-border-hover, var(--color-text-secondary));
+    border-color: var(--field-border-hover, var(--color-border-strong));
   }
 }
 .field:focus, .field:focus-visible {
@@ -333,11 +333,14 @@ html:has(dialog:modal) {
   opacity: 1;
   color: var(--color-text-muted);
   background-color: var(--field-disabled-bg, var(--color-bg-sunken));
-  border-color: var(--color-border-subtle);
+  border-color: transparent;
   cursor: not-allowed;
 }
 .field[readonly] {
-  background-color: var(--field-disabled-bg, var(--color-bg-sunken));
+  background-color: transparent;
+  border-color: transparent;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 :where(textarea).field {
@@ -347,7 +350,7 @@ html:has(dialog:modal) {
   min-height: calc(var(--control-h) * 2.5);
   field-sizing: content;
   resize: vertical;
-  border-radius: min(var(--control-radius, 8px), 16px);
+  border-radius: min(var(--control-radius, 4px), 16px);
 }
 
 .field[type=file] {
@@ -420,8 +423,8 @@ html:has(dialog:modal) {
   color: var(--ink-primary-1, var(--color-primary-1));
 }
 
-.field[type=number]::-webkit-inner-spin-button,
-.field[type=number]::-webkit-outer-spin-button {
+.field[type=number]:focus::-webkit-inner-spin-button,
+.field[type=number]:focus::-webkit-outer-spin-button {
   opacity: 1;
 }
 
@@ -456,6 +459,10 @@ html:has(dialog:modal) {
 
 :where(input[type=time]).field::-webkit-calendar-picker-indicator {
   background-image: var(--field-clock);
+}
+
+:where(input[type=date], input[type=datetime-local], input[type=month], input[type=week], input[type=time]).field:is(:not([value]), [value=""])::-webkit-datetime-edit {
+  color: var(--field-placeholder, var(--color-text-muted));
 }
 
 :where(.field).field-bare {
@@ -621,7 +628,7 @@ html:has(dialog:modal) {
   position: relative;
   cursor: pointer;
   transition: background-color 0.3s;
-  background-color: var(--color-gray-1);
+  background-color: var(--switch-off, var(--color-border-subtle));
   border-radius: 1000px;
   width: 48px;
   height: 24px;
@@ -634,6 +641,7 @@ html:has(dialog:modal) {
   transform: translateY(-50%);
   background-color: var(--color-white);
   border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   transition: left 0.3s;
   left: 2px;
   width: 20px;
@@ -648,6 +656,11 @@ html:has(dialog:modal) {
   left: 26px;
 }
 
+.switch input:disabled + i {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .choice {
   --control-h: 32px;
   --control-lh: 20px;
@@ -657,7 +670,7 @@ html:has(dialog:modal) {
   gap: 4px;
   padding: calc((var(--control-h) - var(--control-lh) - 2px) / 2) 12px;
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--control-radius, 8px);
+  border-radius: var(--control-radius, 4px);
   background-color: var(--color-bg-raised);
   color: var(--color-text-primary);
   font-size: 14px;
