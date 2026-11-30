@@ -206,7 +206,7 @@ nothing. A click outside closes a dialog (`closedby="any"`) from Safari
 
 ## Pages built with it
 
-[Alloy Templates](https://alloyhtml.com/templates) are 82 pages built only with this kit: a shop
+[Alloy Templates](https://alloyhtml.com/templates) are more than 80 pages built only with this kit: a shop
 and its back office, a blog, e-learning, news, healthcare booking, event
 tickets, a job portal and a company site. They're sold separately; the CSS
 is free.
