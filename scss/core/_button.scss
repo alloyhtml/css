@@ -22,7 +22,8 @@
   padding: calc((var(--control-h) - var(--control-lh) - 2px) / 2) 20px;
   font-size: 16px;
   line-height: var(--control-lh);
-  font-weight: 700;
+  // Semi-bold: firm enough to read as a button, calm enough for a row of them.
+  font-weight: 600;
 
   // A strut one text line tall, so a button holding only an icon is as tall
   // as one with a label (a row of them has no line box of its own). It is an

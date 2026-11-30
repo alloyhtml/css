@@ -837,7 +837,7 @@ No breakpoint versions: the same at every width.
 
 #### Field
 
-One class for every text field, one look with every state drawn: a faint edge at rest that darkens under the pointer (mouse only), focus (the brand edge and a soft ring), invalid, disabled (a sunken fill and muted text: the only "can't use this" look) and read-only (shown as plain text, lined up with its label, still selectable). An empty date or time field shows its pattern muted. Text is 16px, so a phone never zooms in when a field is tapped.
+One class for every text field, one look with every state drawn: a faint edge at rest that darkens under the pointer (mouse only), focus (a medium grey edge, no colour or glow; --field-border-focus changes it), invalid, disabled (a sunken fill and muted text: the only "can't use this" look) and read-only (shown as plain text, lined up with its label, still selectable). An empty date or time field shows its pattern muted. Text is 16px, so a phone never zooms in when a field is tapped.
 
 | Class | Goes on |
 |---|---|

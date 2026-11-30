@@ -21,8 +21,8 @@
 
   color: var(--field-text, var(--color-text-primary));
   background-color: var(--field-bg, var(--color-bg-raised));
-  // A faint edge, so twenty fields on a page stay calm; it darkens under the
-  // pointer and turns to the brand on focus. (Checkboxes and radios keep the
+  // A faint edge, so twenty fields on a page stay calm; it darkens a little
+  // under the pointer and more on focus, in grey, with no glow. (Checkboxes and radios keep the
   // strong edge: an empty box must be easy to see.) A filled look is one
   // line: --field-bg: var(--color-bg-base).
   border: 1px solid var(--field-border, var(--color-border-subtle));
@@ -37,18 +37,19 @@
   // Hover is for a mouse only; touch has no hover.
   @media (hover: hover) {
     &:hover:not(:disabled):not([readonly]):not(:focus) {
-      border-color: var(--field-border-hover, var(--color-border-strong));
+      border-color: var(--field-border-hover, color-mix(in srgb, var(--color-border-strong) 50%, var(--color-border-subtle)));
     }
   }
 
-  // Focus: the brand edge and a soft ring, in place of the global outline
-  // (_reset.scss). A text field matches :focus-visible on a click too, so the
-  // outline would double up with the edge; the ring is the indicator here.
+  // Focus: a medium grey edge, darker than hover, no colour and no glow, in
+  // place of the global outline (_reset.scss). A text field matches
+  // :focus-visible on a click too, so the outline would double up with the
+  // edge; the edge (and the caret) is the indicator here. A brand that
+  // wants its colour sets --field-border-focus.
   &:focus,
   &:focus-visible {
     outline: none;
-    border-color: var(--color-primary-1);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-1) 30%, transparent);
+    border-color: var(--field-border-focus, var(--color-border-strong));
   }
 
   // Invalid: set aria-invalid="true" (with an .error-message), or let the
@@ -59,7 +60,7 @@
   }
   &[aria-invalid="true"]:focus,
   &:user-invalid:focus {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-red-1) 30%, transparent);
+    border-color: var(--color-red-1);
   }
 
   // Disabled: the one look that says "you can't use this": a sunken fill,
