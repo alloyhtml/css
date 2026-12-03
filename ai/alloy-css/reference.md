@@ -762,6 +762,7 @@ Has breakpoint versions (-lg, -md, -sm, -xs).
 | .text-line-none / .text-strike / .text-underline | No line / strikethrough / underline. |
 | .text-underline-primary | Underline in the brand color. |
 | .text-wrap / .text-nowrap | Wrapping. |
+| .text-pre-wrap | Keeps the text's own line breaks and spaces, and still wraps: a raw value, a log line, a note as it was typed. |
 | .text-ellipsis / .text-ellipsis-2 / .text-ellipsis-3 | Text cut to one, two or three lines, ending in an ellipsis. |
 | .font-style-italic / .font-style-normal | Italic / upright. |
 | .font-family-serif | The serif face that ships with the kit. |
@@ -794,6 +795,7 @@ Has breakpoint versions (-lg, -md, -sm, -xs).
 | .line-height-1 | line-height: 1. |
 | .letter-spacing-1 / .letter-spacing-2 | letter-spacing: 1px / 2px. 1px suits small uppercase labels such as tags. |
 | .cursor-pointer / .cursor-default / .cursor-progress / .cursor-not-allowed | Cursor. |
+| .pointer-events-none | Clicks pass through it to what's underneath: an icon over a field, a decorative overlay. |
 
 ```html
 <p class="letter-spacing-2 text-uppercase font-weight-600 text-body-3">Letter-spaced label</p>

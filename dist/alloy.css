@@ -11903,6 +11903,10 @@ a:where(.a:not(.a-color-reset)),
   white-space: nowrap;
 }
 
+.text-pre-wrap {
+  white-space: pre-wrap;
+}
+
 .text-ellipsis {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -12019,6 +12023,9 @@ a:where(.a:not(.a-color-reset)),
   .text-nowrap-lg {
     white-space: nowrap;
   }
+  .text-pre-wrap-lg {
+    white-space: pre-wrap;
+  }
   .text-ellipsis-lg {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -12122,6 +12129,9 @@ a:where(.a:not(.a-color-reset)),
   }
   .text-nowrap-md {
     white-space: nowrap;
+  }
+  .text-pre-wrap-md {
+    white-space: pre-wrap;
   }
   .text-ellipsis-md {
     overflow: hidden;
@@ -12227,6 +12237,9 @@ a:where(.a:not(.a-color-reset)),
   .text-nowrap-sm {
     white-space: nowrap;
   }
+  .text-pre-wrap-sm {
+    white-space: pre-wrap;
+  }
   .text-ellipsis-sm {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -12331,6 +12344,9 @@ a:where(.a:not(.a-color-reset)),
   .text-nowrap-xs {
     white-space: nowrap;
   }
+  .text-pre-wrap-xs {
+    white-space: pre-wrap;
+  }
   .text-ellipsis-xs {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -12431,6 +12447,10 @@ a:where(.a:not(.a-color-reset)),
 
 .cursor-not-allowed {
   cursor: not-allowed;
+}
+
+.pointer-events-none {
+  pointer-events: none;
 }
 
 .ul-square {

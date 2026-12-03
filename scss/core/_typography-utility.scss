@@ -55,6 +55,9 @@
   // Text wrapping and ellipsis
   .text-wrap#{$breakpoint} { @include text-wrap(); }
   .text-nowrap#{$breakpoint} { white-space: nowrap; }
+  // Keeps the text's own line breaks and spaces, and still wraps (a raw
+  // value, a log line, a note as it was typed).
+  .text-pre-wrap#{$breakpoint} { white-space: pre-wrap; }
   .text-ellipsis#{$breakpoint} { // Requires fixed-width container
     overflow: hidden;
     text-overflow: ellipsis;
@@ -118,6 +121,9 @@
 .cursor-default { cursor: default; }
 .cursor-progress { cursor: progress; }
 .cursor-not-allowed { cursor: not-allowed; }
+// Clicks pass through to what's under it (an icon over a field, an overlay
+// that only decorates).
+.pointer-events-none { pointer-events: none; }
 
 .ul-square { list-style-type: square; }
 // Text cut to two or three lines, ending in an ellipsis. (.text-ellipsis
