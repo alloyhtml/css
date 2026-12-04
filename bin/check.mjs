@@ -9,7 +9,8 @@
 // an icon font's. A class written with template syntax (class="{{ x }}",
 // <%= %>, {% %}) is skipped, since only the server knows what it becomes.
 // It also flags a kit class on an element it doesn't work on (.field on a
-// <div>, .tab off a <label>). Exits 1 when it finds either.
+// <div>, .tab off a <label>). Exits 1 when it finds either. To keep one on
+// purpose, allow the pair: --allow field@button accepts .field on a <button>.
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
@@ -30,7 +31,7 @@ for (let i = 0; i < args.length; i++) {
   if (args[i] === '--css') sheets.push(args[++i]);
   else if (args[i] === '--allow') args[++i].split(',').forEach((name) => allowed.add(name.trim()));
   else if (args[i] === '--help' || args[i] === '-h') {
-    console.log('usage: alloy-check [paths...] [--css your.css ...] [--allow name,name]');
+    console.log('usage: alloy-check [paths...] [--css your.css ...] [--allow name,name,class@element]');
     process.exit(0);
   } else paths.push(args[i]);
 }
@@ -96,8 +97,8 @@ for (const path of paths) {
       const tag = (/<([a-zA-Z][\w.-]*)[^<]*$/.exec(before) || [])[1] || '';
       const component = tag.includes('-') || /[A-Z.]/.test(tag);
       for (const name of value.split(/\s+/).filter(Boolean)) {
-        if (BELONGS[name] && tag && !component && !BELONGS[name].includes(tag.toLowerCase())) {
-          console.log(`${file}:${line}  .${name} on <${tag.toLowerCase()}>: it works on ${list(BELONGS[name])}`);
+        if (BELONGS[name] && tag && !component && !BELONGS[name].includes(tag.toLowerCase()) && !allowed.has(`${name}@${tag.toLowerCase()}`)) {
+          console.log(`${file}:${line}  .${name} on <${tag.toLowerCase()}>: it works on ${list(BELONGS[name])} (or --allow ${name}@${tag.toLowerCase()} if it's on purpose)`);
           misplaced++;
         }
         if (defined.has(name) || local.has(name) || allowed.has(name) || seen.has(`${line} ${name}`)) continue;

@@ -186,14 +186,16 @@ Other tools (Cursor, Copilot, Codex) can read the same two files. Point your
 `AGENTS.md` or rules file at `.claude/skills/alloy-css/SKILL.md`.
 
 Then check what was written. `alloy-check` lists every class the kit
-doesn't define, with its file and line, and fails when it finds one:
+doesn't define, and every kit class on an element it doesn't work on
+(`.field` on a `<div>`), with its file and line, and fails when it finds one:
 
 ```
 npx @alloyhtml/css check templates/
 ```
 
 `--css your.css` adds your own stylesheet's classes, and `--allow name`
-skips one, such as an icon font's.
+skips one, such as an icon font's. `--allow field@button` accepts a kit
+class on an element you chose on purpose.
 
 ## Browsers
 

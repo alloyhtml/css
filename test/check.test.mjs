@@ -70,3 +70,12 @@ test('a kit class on the wrong element is flagged; components are skipped', () =
   const vue = check({ 'a.vue': '<template><router-link class="a" to="/">x</router-link><MyField class="field" /></template>' });
   assert.equal(vue.code, 0, vue.stdout);
 });
+
+test('--allow class@element accepts a kit class on that element on purpose', () => {
+  const page = { 'a.html': '<button class="field">Not set</button>\n<div class="field">x</div>' };
+  const one = check(page, '--allow', 'field@button');
+  assert.equal(one.code, 1);
+  assert.doesNotMatch(one.stdout, /a\.html:1 /);
+  assert.match(one.stdout, /a\.html:2 {2}\.field on <div>/);
+  assert.equal(check(page, '--allow', 'field@button,field@div').code, 0);
+});

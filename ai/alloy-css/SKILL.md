@@ -86,11 +86,13 @@ the flex container starts with `flex-` (`flex-wrap`, `flex-gap-16`,
 ## Check your work
 
 Run the checker on what you wrote. It lists every class the kit doesn't
-define, with its file and line:
+define, and every kit class on an element it doesn't work on (`.field` on
+a `<div>`), with its file and line:
 
 ```
 npx @alloyhtml/css check templates/
 ```
 
 Pass `--css` for the project's own stylesheet and `--allow` for an icon
-font's class. Fix everything it lists before you finish.
+font's class (`--allow field@button` for a class kept on an element on
+purpose). Fix everything it lists before you finish.
