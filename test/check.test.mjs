@@ -60,3 +60,13 @@ test('escaped names like .w-1\\/2 still match', () => {
   const result = check({ 'a.html': '<div class="w-1/2 md:flex">x</div>', 'own.css': '.w-1\\/2 { width: 50% } .md\\:flex { display: flex }' }, '--css', 'own.css');
   assert.deepEqual(result.unknown, []);
 });
+
+test('a kit class on the wrong element is flagged; components are skipped', () => {
+  const run = check({ 'a.html': '<div class="field">x</div>\n<input class="field">\n<div class="tab">t</div>\n<button class="a">Undo</button>' });
+  assert.equal(run.code, 1);
+  assert.match(run.stdout, /a\.html:1 {2}\.field on <div>: it works on <input>, <select> or <textarea>/);
+  assert.match(run.stdout, /a\.html:3 {2}\.tab on <div>: it works on <label> or <span>/);
+  assert.doesNotMatch(run.stdout, /:2 |:4 /);
+  const vue = check({ 'a.vue': '<template><router-link class="a" to="/">x</router-link><MyField class="field" /></template>' });
+  assert.equal(vue.code, 0, vue.stdout);
+});

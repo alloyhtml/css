@@ -12,13 +12,14 @@ Two kinds of small stylesheet, linked after the kit's. A theme sets the page's c
 #### Stylesheets
 
 ```html
-<!-- Fonts. Required, or the text falls back to system fonts. Add your own typeface here. -->
+<!-- Fonts. Required, or the text falls back to system fonts. Add your own typeface here.
+     From the CDN: https://cdn.jsdelivr.net/npm/@alloyhtml/css@1/dist/fonts/fonts.css -->
 <link rel="stylesheet" href="/fonts/fonts.css">
 
 <!-- Icons: Google's Material Icons (Apache 2.0), not part of the kit. Swap this one file for another icon set. -->
 <link rel="stylesheet" href="/fonts/icons.css"> <!-- or your own icon set -->
 
-<!-- The kit. Required. -->
+<!-- The kit. Required. From the CDN: https://cdn.jsdelivr.net/npm/@alloyhtml/css@1/dist/alloy.min.css -->
 <link rel="stylesheet" href="/assets/css/index.css">
 
 <!-- The brand. Optional: edit it to rebrand. -->
@@ -91,7 +92,7 @@ Each product page links its brand file, assets/css/brands/<name>.css (cedar-heal
 
 Round is for one thing alone: a hero's search, a single big button, chips, avatars. Anything that repeats (a form's fields, a table's filters, a row of buttons) takes the brand's corners, because twenty round boxes read as a cartoon. A 40px field or button with .rounded-20 is a pill, for that one thing.
 
-Keep white button text readable: at least 4.5:1 against primary-1, about 40% lightness for most hues and darker for green and yellow. Fonts: Plus Jakarta Sans and Merriweather ship in fonts/fonts.css; for another font, add its @font-face there and name it here. --font-family-heading styles the h1 to h6 elements (the .h1 to .h6 classes keep the base font), and --font-family-serif the .font-family-serif class.
+Keep white button text readable: at least 4.5:1 against primary-1, about 40% lightness for most hues and darker for green and yellow. Fonts: Plus Jakarta Sans and Merriweather ship in fonts/fonts.css (dist/fonts/fonts.css in the npm package); for another font, add its @font-face there and name it here. --font-family-heading styles the h1 to h6 elements (the .h1 to .h6 classes keep the base font), and --font-family-serif the .font-family-serif class.
 
 #### Theme switch
 
@@ -693,6 +694,8 @@ No breakpoint versions: the same at every width.
 
 Plain HTML text elements are styled out of the box, no classes needed.
 
+Code: inline `<code>` wraps with its sentence; a `<pre>` block keeps its lines as written and scrolls sideways when one is too long, so YAML and commands stay intact.
+
 No breakpoint versions: the same at every width.
 
 #### Headings
@@ -719,7 +722,7 @@ No breakpoint versions: the same at every width.
 | ul, ol | 16px left padding. |
 | pre | Wraps long lines. |
 | code | Inline code. |
-| .a | Link with no underline, a pointer cursor and the link colour. A text colour class on it wins: .a.text-primary-1. |
+| .a | Link with no underline, a pointer cursor and the link colour. A text colour class on it wins: .a.text-primary-1. Works on a <button> too, for an action that should look like a link (Undo, Show more): the button's box is cleared. |
 | .a-color-reset | Link takes its parent's color, for a link that wraps a whole card. |
 | .ul-square / .ul-unstyled | Square bullets / no bullets and no indent (padding and margin utilities still apply). |
 
@@ -1375,6 +1378,14 @@ A menu that opens from a button: a sort list, a filter, an account menu. It open
 ```
 
 The menu can sit anywhere in the markup, even inside a form: its fields still send with the form.
+
+On a phone (768px and below) the menu is a sheet from the bottom of the screen. A tap outside it only closes it; it doesn't also open what is underneath.
+
+One limit: a menu whose links jump to sections of the same page (`href="#prices"`) stays open after the tap, since the page doesn't reload. If that matters, this one line closes it:
+
+```html
+<script>document.addEventListener('click', (e) => { const a = e.target.closest('.menu[popover] a[href^="#"]'); if (a) a.closest('[popover]').hidePopover(); });</script>
+```
 
 #### Header menu
 

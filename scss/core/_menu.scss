@@ -70,6 +70,21 @@
   .menu[popover]::backdrop {
     background-color: rgba(0, 0, 0, 0.4);
   }
+  // A tap outside the sheet only closes it. Without this, the same tap
+  // also lands on what is underneath (a list row opens). While a sheet is
+  // open the page takes no taps, and it takes them again a moment after
+  // the sheet closes, once that closing tap is over.
+  body {
+    transition: pointer-events 0s linear 300ms;
+    transition-behavior: allow-discrete;
+  }
+  :root:has(.menu[popover]:popover-open) body {
+    pointer-events: none;
+    transition-delay: 0s;
+  }
+  .menu[popover]:popover-open {
+    pointer-events: auto;
+  }
 }
 // Less motion asked for: it fades, without moving.
 @media (prefers-reduced-motion: reduce) {

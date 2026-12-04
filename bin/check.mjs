@@ -8,7 +8,8 @@
 // classes your own stylesheets define. --allow names classes to skip, such as
 // an icon font's. A class written with template syntax (class="{{ x }}",
 // <%= %>, {% %}) is skipped, since only the server knows what it becomes.
-// Exits 1 when it finds an unknown class.
+// It also flags a kit class on an element it doesn't work on (.field on a
+// <div>, .tab off a <label>). Exits 1 when it finds either.
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
@@ -60,7 +61,24 @@ function* files(path) {
 const ATTR = /(?<=\s)class(?:Name)?\s*=\s*("([^"]*)"|'([^']*)')/g;
 const TEMPLATE = /\{\{|\{%|<%|\$\{|@\{|\{#/;
 
+// Kit classes that only work on certain elements: on anything else they
+// silently do nothing (a .field <div> is not a field). A component tag
+// (<router-link>, <MyButton>) is skipped: only it knows what it renders.
+const BELONGS = {
+  field: ['input', 'select', 'textarea'],
+  // These hold a hidden input that takes the tap: on the <label>, or on a
+  // <span> inside one.
+  tab: ['label', 'span'],
+  choice: ['label', 'span'],
+  switch: ['label', 'span'],
+  'check-stroke': ['label', 'span'], 'check-fill': ['label', 'span'], 'radio-stroke': ['label', 'span'], 'radio-fill': ['label', 'span'],
+  dialog: ['dialog'],
+  a: ['a', 'button'],
+};
+const list = (tags) => tags.map((t) => `<${t}>`).join(tags.length > 2 ? ', ' : ' or ').replace(/, ([^,]*)$/, ' or $1');
+
 let unknown = 0;
+let misplaced = 0;
 for (const path of paths) {
   for (const file of files(path)) {
     const text = readFileSync(file, 'utf8');
@@ -73,8 +91,15 @@ for (const path of paths) {
     for (const match of text.matchAll(ATTR)) {
       const value = match[2] ?? match[3];
       if (TEMPLATE.test(value)) continue;
-      const line = text.slice(0, match.index).split('\n').length;
+      const before = text.slice(0, match.index);
+      const line = before.split('\n').length;
+      const tag = (/<([a-zA-Z][\w.-]*)[^<]*$/.exec(before) || [])[1] || '';
+      const component = tag.includes('-') || /[A-Z.]/.test(tag);
       for (const name of value.split(/\s+/).filter(Boolean)) {
+        if (BELONGS[name] && tag && !component && !BELONGS[name].includes(tag.toLowerCase())) {
+          console.log(`${file}:${line}  .${name} on <${tag.toLowerCase()}>: it works on ${list(BELONGS[name])}`);
+          misplaced++;
+        }
         if (defined.has(name) || local.has(name) || allowed.has(name) || seen.has(`${line} ${name}`)) continue;
         seen.add(`${line} ${name}`);
         console.log(`${file}:${line}  .${name}`);
@@ -84,8 +109,7 @@ for (const path of paths) {
   }
 }
 
-if (unknown) {
-  console.log(`\n${unknown} class${unknown === 1 ? '' : 'es'} Alloy CSS doesn't define. Use a kit class instead (see alloyhtml.com/docs), or pass --css for your own stylesheet.`);
-  process.exit(1);
-}
-console.log('Every class is defined.');
+if (unknown) console.log(`\n${unknown} class${unknown === 1 ? '' : 'es'} Alloy CSS doesn't define. Use a kit class instead (see alloyhtml.com/docs), or pass --css for your own stylesheet.`);
+if (misplaced) console.log(`${unknown ? '' : '\n'}${misplaced} class${misplaced === 1 ? '' : 'es'} on an element it doesn't work on.`);
+if (unknown || misplaced) process.exit(1);
+console.log('Every class is defined and on an element it works on.');

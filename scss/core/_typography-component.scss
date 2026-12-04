@@ -49,9 +49,19 @@ ul, ol {
   list-style: none;
   padding-left: 0;
 }
-// Preformatted text and code
-pre, code {
+// Code. Inline code wraps with the sentence around it. A code block keeps
+// its lines as written and scrolls sideways when one is too long: wrapping
+// would break YAML, a command or anything where the line matters, most of
+// all on a phone.
+code {
   white-space: pre-wrap;
+}
+pre {
+  white-space: pre;
+  overflow-x: auto;
+}
+pre code {
+  white-space: inherit;
 }
 
 // Horizontal rules
@@ -68,6 +78,16 @@ hr {
 .a {
   cursor: pointer;
   text-decoration: none;
+}
+// A button that looks like a link (Undo, Show more): .a works on a <button>
+// too. The browser's button box is cleared at no specificity, so padding,
+// text and colour utilities on it still win.
+:where(button.a) {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  line-height: inherit;
 }
 a:where(.a:not(.a-color-reset)),
 :where(.a:not(.a-color-reset)) {

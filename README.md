@@ -32,6 +32,7 @@ Docs, with every class and a live example: **[alloyhtml.com/docs](https://alloyh
 From a CDN:
 
 ```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@alloyhtml/css@1/dist/fonts/fonts.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@alloyhtml/css@1/dist/alloy.min.css">
 ```
 
@@ -41,7 +42,8 @@ Or from npm:
 npm install @alloyhtml/css
 ```
 
-and link `node_modules/@alloyhtml/css/dist/alloy.min.css`, or import the Sass
+and link `node_modules/@alloyhtml/css/dist/fonts/fonts.css` (the fonts) and
+`node_modules/@alloyhtml/css/dist/alloy.min.css`, or import the Sass
 source with `@use "@alloyhtml/css/scss/index"`.
 
 `dist/` has each file readable (`alloy.css`) and minified (`alloy.min.css`,
@@ -75,6 +77,7 @@ corner radius in the kit reads from these tokens, so the markup never
 changes:
 
 ```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@alloyhtml/css@1/dist/fonts/fonts.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@alloyhtml/css@1/dist/alloy.min.css">
 <link rel="stylesheet" href="/my-brand.css">
 ```
@@ -98,7 +101,7 @@ changes:
 
 That's the short version: a full brand also sets its tints and its
 dark-mode shades. Skip the file and you get the kit's defaults: a violet brand, the system
-font (Plus Jakarta Sans, if you load it) and 8px corners. The
+font (Plus Jakarta Sans, from the fonts file) and 4px corners. The
 [Themes & Brands](https://alloyhtml.com/docs#themes-brands) page lists every
 token, and the theme builder at [alloyhtml.com/themes](https://alloyhtml.com/themes)
 writes the file for you.
