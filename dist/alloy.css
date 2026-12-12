@@ -257,6 +257,10 @@ html:has(dialog:modal) {
   background-image: linear-gradient(color-mix(in srgb, var(--color-bg-base) 70%, transparent), color-mix(in srgb, var(--color-bg-base) 70%, transparent));
   cursor: not-allowed;
 }
+.button:disabled, .button[aria-disabled=true]:not(:focus-visible) {
+  outline: 1px solid color-mix(in srgb, var(--color-bg-base) 70%, transparent);
+  outline-offset: -1px;
+}
 
 .button-sm {
   --control-h: 32px;

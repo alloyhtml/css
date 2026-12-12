@@ -45,6 +45,15 @@
     @include disabled();
   }
 
+  // The wash above lies under the border, so a solid button kept its full
+  // border colour around a faded fill. The same wash, drawn as an outline
+  // over the border, fades it to match. A focused aria-disabled link keeps
+  // its focus ring instead.
+  &:disabled, &[aria-disabled="true"]:not(:focus-visible) {
+    outline: 1px solid color-mix(in srgb, var(--color-bg-base) 70%, transparent);
+    outline-offset: -1px;
+  }
+
   // There is deliberately NO `.bg-primary-1:focus-visible { outline-color:
   // white }` here any more. It was added on the premise that the ring needs to
   // contrast against the button's own teal fill -- but `outline` with a
