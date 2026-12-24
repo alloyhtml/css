@@ -1,0 +1,15 @@
+{
+  "name": "alloy-css",
+  "description": "Teaches Claude to write pages with Alloy CSS: only the kit's classes and values, no-JavaScript dialogs, menus and tabs, and a check before finishing.",
+  "homepage": "https://alloyhtml.com",
+  "repository": "https://github.com/alloyhtml/css",
+  "license": "MIT",
+  "skills": [
+    "./ai/"
+  ],
+  "author": {
+    "name": "Fandy Pradana",
+    "url": "https://github.com/prafandy"
+  },
+  "icon": "./.claude-plugin/icon.png"
+}

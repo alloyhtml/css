@@ -174,8 +174,18 @@ Build an invoice page with Alloy CSS. Read alloyhtml.com/llms.txt first.
 [llms.txt](https://alloyhtml.com/llms.txt) is the rules and every class in
 one plain text file. To keep it in a project for good, use the skill:
 
-`ai/alloy-css/` is a Claude skill: the same rules in `SKILL.md`, and every
-class with examples in `reference.md`. Add it to your project from its root:
+In Claude Code, install it as a plugin, once for all your projects:
+
+```
+/plugin marketplace add alloyhtml/css
+/plugin install alloy-css@alloy
+```
+
+On Claude Code 2.1.275 or later that's one line:
+`/plugin install alloy-css --marketplace alloyhtml/css`.
+
+`ai/alloy-css/` is the same thing as a Claude skill: the rules in `SKILL.md`, and every
+class with examples in `reference.md`. To keep it inside one project instead, from its root:
 
 ```
 npx @alloyhtml/css skill
@@ -196,6 +206,13 @@ npx @alloyhtml/css check templates/
 `--css your.css` adds your own stylesheet's classes, and `--allow name`
 skips one, such as an icon font's. `--allow field@button` accepts a kit
 class on an element you chose on purpose.
+
+Starter apps with Alloy already set up, each a small task list with a
+dialog, row menus and forms, no JavaScript, and an `AGENTS.md` that tells
+AI tools to write Alloy: [Laravel](https://github.com/alloyhtml/laravel-starter),
+[Rails](https://github.com/alloyhtml/rails-starter),
+[Django](https://github.com/alloyhtml/django-starter) and
+[Go](https://github.com/alloyhtml/go-starter).
 
 ## Browsers
 

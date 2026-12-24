@@ -1,0 +1,15 @@
+{
+  "name": "alloy",
+  "description": "Alloy CSS for Claude Code: one plugin that teaches Claude to write pages with the kit.",
+  "owner": {
+    "name": "Alloy",
+    "url": "https://alloyhtml.com"
+  },
+  "plugins": [
+    {
+      "name": "alloy-css",
+      "source": "./",
+      "description": "Teaches Claude to write pages with Alloy CSS: only the kit's classes and values, no-JavaScript dialogs, menus and tabs, and a check before finishing."
+    }
+  ]
+}
