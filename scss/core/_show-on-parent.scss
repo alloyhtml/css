@@ -74,10 +74,10 @@
 @media (max-width: 768px) {
   .icon-until-focus-sm:not(:focus-within) {
     width: 40px;
-    margin-left: auto;
+    margin-inline-start: auto;
   }
   .icon-until-focus-sm:not(:focus-within) input {
-    padding-right: 0;
+    padding-inline-end: 0;
     color: transparent;
     background-color: transparent;
     border-color: transparent;

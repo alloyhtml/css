@@ -78,13 +78,11 @@
   --control-h: 32px;
   --control-lh: 20px;
   font-size: 14px;
-  padding-left: 12px;
-  padding-right: 12px;
+  padding-inline: 12px;
 }
 .button-lg {
   --control-h: 48px;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-inline: 24px;
 }
 @media (pointer: coarse) {
   .button { --control-h: 48px; }

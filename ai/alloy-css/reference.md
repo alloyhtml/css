@@ -111,6 +111,14 @@ Optional, and the only part that needs a script. Give the theme link an id, poin
 </script>
 ```
 
+#### Right to left
+
+Set dir="rtl" on the <html> tag (Arabic, Hebrew, Persian, Urdu) and the kit follows it: spacing, borders, corners, edge offsets and text alignment flip, and so do the drawer, the side panel, menus, the toast and a select's arrow. A class named left means the side a line starts on: the left in English, the right in Arabic. Check marks, icons and other pictures don't flip.
+
+```html
+<html lang="ar" dir="rtl">
+```
+
 ## Quick Reference
 
 ### Cheatsheet
@@ -331,7 +339,7 @@ Has breakpoint versions (-lg, -md, -sm, -xs).
 | .relative | Offset from its own position. Anchors absolute children. |
 | .absolute | Positioned against the nearest positioned ancestor. |
 | .fixed | Positioned against the viewport. |
-| .sticky | Sticks once scrolled to its offset. |
+| .sticky | Sticks once scrolled to its offset. On a page with a .sticky.top-0 header, links to a part of the page (#pricing) land 80px below the top, clear of the header; set --scroll-offset on <html> for another height. |
 
 ```html
 <div class="relative bg-surface border border-subtle rounded-8 padding-24" style="height: 80px;">
@@ -842,7 +850,7 @@ No breakpoint versions: the same at every width.
 
 #### Field
 
-One class for every text field, one look with every state drawn: a faint edge at rest that darkens under the pointer (mouse only), focus (a medium grey edge, no colour or glow; --field-border-focus changes it), invalid, disabled (a sunken fill and muted text: the only "can't use this" look) and read-only (shown as plain text, lined up with its label, still selectable). An empty date or time field shows its pattern muted. Text is 16px, so a phone never zooms in when a field is tapped.
+One class for every text field, one look with every state drawn: a faint edge at rest that darkens under the pointer (mouse only), focus (a medium grey edge, no colour or glow; --field-border-focus changes it), invalid, disabled (a sunken fill and muted text: the only "can't use this" look) and read-only (shown as plain text, lined up with its label, still selectable). An empty date or time field shows its pattern muted. Text is 16px, so a phone never zooms in when a field is tapped. A field the browser fills in (a saved email or address) keeps its own colours, not the browser's blue or yellow.
 
 | Class | Goes on |
 |---|---|

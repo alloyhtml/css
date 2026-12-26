@@ -60,12 +60,10 @@
       & > * { padding: $px_size; }
     }
     .flex-gutter-x-#{$size}#{$breakpoint} {
-      margin-left: $px_size * -1;
-      margin-right: $px_size * -1;
+      margin-inline: $px_size * -1;
       max-width: none;
       & > * {
-        padding-left: $px_size;
-        padding-right: $px_size;
+        padding-inline: $px_size;
       }
     }
     .flex-gutter-y-#{$size}#{$breakpoint} {

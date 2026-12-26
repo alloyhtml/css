@@ -2,14 +2,14 @@
   $sizes-border-radius: 0, 4, 8, 12, 16, 20;
   @each $size in $sizes-border-radius {
     .rounded-#{$size}#{$breakpoint} { border-radius: #{$size}px }
-    .rounded-top-#{$size}#{$breakpoint} { border-top-left-radius: #{$size}px; border-top-right-radius: #{$size}px }
-    .rounded-right-#{$size}#{$breakpoint} { border-top-right-radius: #{$size}px; border-bottom-right-radius: #{$size}px }
-    .rounded-bottom-#{$size}#{$breakpoint} { border-bottom-left-radius: #{$size}px; border-bottom-right-radius: #{$size}px }
-    .rounded-left-#{$size}#{$breakpoint} { border-top-left-radius: #{$size}px; border-bottom-left-radius: #{$size}px }
-    .rounded-top-left-#{$size}#{$breakpoint} { border-top-left-radius: #{$size}px }
-    .rounded-top-right-#{$size}#{$breakpoint} { border-top-right-radius: #{$size}px }
-    .rounded-bottom-left-#{$size}#{$breakpoint} { border-bottom-left-radius: #{$size}px }
-    .rounded-bottom-right-#{$size}#{$breakpoint} { border-bottom-right-radius: #{$size}px }
+    .rounded-top-#{$size}#{$breakpoint} { border-start-start-radius: #{$size}px; border-start-end-radius: #{$size}px }
+    .rounded-right-#{$size}#{$breakpoint} { border-start-end-radius: #{$size}px; border-end-end-radius: #{$size}px }
+    .rounded-bottom-#{$size}#{$breakpoint} { border-end-start-radius: #{$size}px; border-end-end-radius: #{$size}px }
+    .rounded-left-#{$size}#{$breakpoint} { border-start-start-radius: #{$size}px; border-end-start-radius: #{$size}px }
+    .rounded-top-left-#{$size}#{$breakpoint} { border-start-start-radius: #{$size}px }
+    .rounded-top-right-#{$size}#{$breakpoint} { border-start-end-radius: #{$size}px }
+    .rounded-bottom-left-#{$size}#{$breakpoint} { border-end-start-radius: #{$size}px }
+    .rounded-bottom-right-#{$size}#{$breakpoint} { border-end-end-radius: #{$size}px }
   }
 }
 @include rounded();

@@ -26,11 +26,11 @@
   // Specific border styles
   .border#{$breakpoint} { border-style: solid; }
   .border-x#{$breakpoint} { border-top-style: solid; border-bottom-style: solid; }
-  .border-y#{$breakpoint} { border-right-style: solid; border-left-style: solid; }
+  .border-y#{$breakpoint} { border-inline-style: solid; }
   .border-top#{$breakpoint} { border-top-style: solid; }
-  .border-right#{$breakpoint} { border-right-style: solid; }
+  .border-right#{$breakpoint} { border-inline-end-style: solid; }
   .border-bottom#{$breakpoint} { border-bottom-style: solid; }
-  .border-left#{$breakpoint} { border-left-style: solid; }
+  .border-left#{$breakpoint} { border-inline-start-style: solid; }
 
   // Additional border widths for customization
   .border-width-2#{$breakpoint} { border-width: 2px; }

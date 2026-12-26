@@ -47,9 +47,9 @@
   }
 
   // Text alignment utilities
-  .text-left#{$breakpoint} { text-align: left; }
+  .text-left#{$breakpoint} { text-align: start; }
   .text-center#{$breakpoint} { text-align: center; }
-  .text-right#{$breakpoint} { text-align: right; }
+  .text-right#{$breakpoint} { text-align: end; }
   .text-justify#{$breakpoint} { text-align: justify; }
 
   // Text wrapping and ellipsis

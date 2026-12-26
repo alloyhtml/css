@@ -41,7 +41,7 @@
 }
 .tooltip-end > .tip {
   left: auto;
-  right: 0;
+  inset-inline: auto 0;
   transform: none;
 }
 @media (hover: hover) {

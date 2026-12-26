@@ -8,15 +8,20 @@
 
       // Generate utility class for the current spacing, side, size, and breakpoint
       .#{$spacing}#{$side}-#{$size}#{$breakpoint} {
-        @if $side == "-x" { // For horizontal spacing.
-          #{$spacing}-left: $sizePx;
-          #{$spacing}-right: $sizePx;
+        @if $side == "-x" { // For horizontal spacing (follows dir: rtl).
+          #{$spacing}-inline: $sizePx;
         }
         @else if $side == "-y" { // For vertical spacing.
           #{$spacing}-top: $sizePx;
           #{$spacing}-bottom: $sizePx;
         }
-        @else { // For specific sides or no side.
+        @else if $side == "-left" { // The reading start: left, or right in dir="rtl".
+          #{$spacing}-inline-start: $sizePx;
+        }
+        @else if $side == "-right" {
+          #{$spacing}-inline-end: $sizePx;
+        }
+        @else { // Top, bottom, or every side.
           #{$spacing}#{$side}: $sizePx;
         }
       }
@@ -26,12 +31,17 @@
     @if $spacing == "margin" {
       .margin#{$side}-auto#{$breakpoint} {
         @if $side == "-x" { // Horizontal auto margin.
-          margin-left: auto;
-          margin-right: auto;
+          margin-inline: auto;
         }
         @else if $side == "-y" { // Vertical auto margin.
           margin-top: auto;
           margin-bottom: auto;
+        }
+        @else if $side == "-left" {
+          margin-inline-start: auto;
+        }
+        @else if $side == "-right" {
+          margin-inline-end: auto;
         }
         @else { // Auto margin for specific sides.
           margin#{$side}: auto;
@@ -66,7 +76,7 @@
 // double-hyphen) marks the value negative: `margin-right-n8` is
 // unambiguously "margin-right, negative 8px".
 $negative-margins: (
-  "margin-right-n8": (margin-right, 8px),
+  "margin-right-n8": (margin-inline-end, 8px),
   "margin-top-n20": (margin-top, 20px),
 );
 @each $class, $pair in $negative-margins {
@@ -81,14 +91,12 @@ $negative-margins: (
 // phone. A row that snaps (.scroll-snap-x) snaps its items to that same
 // line. -sm only below 768px.
 .margin-x-n24 {
-  margin-left: -24px;
-  margin-right: -24px;
+  margin-inline: -24px;
   scroll-padding-inline: 24px;
 }
 @media (max-width: 768px) {
   .margin-x-n24-sm {
-    margin-left: -24px;
-    margin-right: -24px;
+    margin-inline: -24px;
     scroll-padding-inline: 24px;
   }
 }

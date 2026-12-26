@@ -42,6 +42,14 @@
   .menu-end[popover] {
     position-area: bottom span-left;
   }
+  // Right to left (dir="rtl"): lined up with the button's right edge, and
+  // .menu-end with its left.
+  .menu[popover]:dir(rtl) {
+    position-area: bottom span-left;
+  }
+  .menu-end[popover]:dir(rtl) {
+    position-area: bottom span-right;
+  }
   .menu[popover]:not(:popover-open) {
     transform: translateY(-4px);
   }

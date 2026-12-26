@@ -57,6 +57,15 @@
     --drawer-inset: 0 0 0 auto;
     --drawer-from: 100%;
   }
+  // Right to left (dir="rtl"): the start side is the right.
+  .drawer[popover]:dir(rtl) {
+    --drawer-inset: 0 0 0 auto;
+    --drawer-from: 100%;
+  }
+  .drawer-end[popover]:dir(rtl) {
+    --drawer-inset: 0 auto 0 0;
+    --drawer-from: -100%;
+  }
   .drawer[popover]:popover-open {
     transform: translateX(0);
   }

@@ -185,19 +185,15 @@ html:has(dialog:modal) {
 .container-1320 {
   width: 100%;
   max-width: 1320px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  margin-inline: auto;
+  padding-inline: 24px;
 }
 
 .container-960 {
   width: 100%;
   max-width: 960px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  margin-inline: auto;
+  padding-inline: 24px;
 }
 
 .has-bg-img {
@@ -266,14 +262,12 @@ html:has(dialog:modal) {
   --control-h: 32px;
   --control-lh: 20px;
   font-size: 14px;
-  padding-left: 12px;
-  padding-right: 12px;
+  padding-inline: 12px;
 }
 
 .button-lg {
   --control-h: 48px;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-inline: 24px;
 }
 
 @media (pointer: coarse) {
@@ -342,8 +336,7 @@ html:has(dialog:modal) {
 .field[readonly] {
   background-color: transparent;
   border-color: transparent;
-  padding-left: 0;
-  padding-right: 0;
+  padding-inline: 0;
 }
 
 :where(textarea).field {
@@ -365,14 +358,12 @@ html:has(dialog:modal) {
   --control-h: 32px;
   --control-lh: 20px;
   font-size: 14px;
-  padding-left: 10px;
-  padding-right: 10px;
+  padding-inline: 10px;
 }
 
 .field-lg {
   --control-h: 48px;
-  padding-left: 16px;
-  padding-right: 16px;
+  padding-inline: 16px;
 }
 
 @media (pointer: coarse) {
@@ -437,16 +428,27 @@ html:has(dialog:modal) {
   --field-arrow: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2IiBmaWxsPSJub25lIj48cGF0aCBkPSJNNCA2TDggMTBMMTIgNiIgc3Ryb2tlPSIjNjY2ODZCIiBzdHJva2Utd2lkdGg9IjEuMzMzMzMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==");
 }
 
+.field:autofill,
+.field:-webkit-autofill {
+  box-shadow: inset 0 0 0 1000px var(--field-bg, var(--color-bg-raised));
+  -webkit-text-fill-color: var(--field-text, var(--color-text-primary));
+  caret-color: var(--field-text, var(--color-text-primary));
+}
+
 :where(select).field {
   appearance: none;
   background-image: var(--field-arrow);
   background-repeat: no-repeat;
   background-position: right 8px center;
-  padding-right: 28px;
+  padding-inline-end: 28px;
+}
+
+:where(select).field:dir(rtl) {
+  background-position: left 8px center;
 }
 
 :where(input[type=date], input[type=datetime-local], input[type=month], input[type=week], input[type=time]).field {
-  padding-right: 8px;
+  padding-inline-end: 8px;
 }
 
 :where(input[type=date], input[type=datetime-local], input[type=month], input[type=week], input[type=time]).field::-webkit-calendar-picker-indicator {
@@ -819,6 +821,19 @@ details[open] > summary .show-when-closed {
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }
+.dialog-end:dir(rtl) {
+  inset: 0 auto 0 calc(100% - 100vw);
+}
+
+.dialog-end:dir(rtl):not([open]) {
+  transform: translateX(-24px);
+}
+
+@starting-style {
+  .dialog-end[open]:dir(rtl) {
+    transform: translateX(-24px);
+  }
+}
 :where(.drawer[popover]) {
   color: inherit;
 }
@@ -857,6 +872,14 @@ details[open] > summary .show-when-closed {
   .drawer-end[popover] {
     --drawer-inset: 0 0 0 auto;
     --drawer-from: 100%;
+  }
+  .drawer[popover]:dir(rtl) {
+    --drawer-inset: 0 0 0 auto;
+    --drawer-from: 100%;
+  }
+  .drawer-end[popover]:dir(rtl) {
+    --drawer-inset: 0 auto 0 0;
+    --drawer-from: -100%;
   }
   .drawer[popover]:popover-open {
     transform: translateX(0);
@@ -915,6 +938,12 @@ details[open] > summary .show-when-closed {
   }
   .menu-end[popover] {
     position-area: bottom span-left;
+  }
+  .menu[popover]:dir(rtl) {
+    position-area: bottom span-left;
+  }
+  .menu-end[popover]:dir(rtl) {
+    position-area: bottom span-right;
   }
   .menu[popover]:not(:popover-open) {
     transform: translateY(-4px);
@@ -1065,6 +1094,10 @@ details[open] > summary .show-when-closed {
   color: inherit;
 }
 
+:where(.toast[popover]:dir(rtl)) {
+  inset: auto auto 0 0;
+}
+
 .toast[popover] {
   transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
 }
@@ -1125,7 +1158,7 @@ details[open] > summary .show-when-closed {
 
 .tooltip-end > .tip {
   left: auto;
-  right: 0;
+  inset-inline: auto 0;
   transform: none;
 }
 
@@ -1226,10 +1259,10 @@ details[open] > summary .show-when-closed {
 @media (max-width: 768px) {
   .icon-until-focus-sm:not(:focus-within) {
     width: 40px;
-    margin-left: auto;
+    margin-inline-start: auto;
   }
   .icon-until-focus-sm:not(:focus-within) input {
-    padding-right: 0;
+    padding-inline-end: 0;
     color: transparent;
     background-color: transparent;
     border-color: transparent;
@@ -1285,7 +1318,7 @@ details[open] > summary .show-when-closed {
 }
 
 :where(.table-bordered th:not(:last-child), .table-bordered td:not(:last-child)) {
-  border-right: 1px solid var(--color-border-default, var(--color-light-3));
+  border-inline-end: 1px solid var(--color-border-default, var(--color-light-3));
 }
 
 :where(.table-striped tbody tr:nth-of-type(odd)) {
@@ -1335,12 +1368,12 @@ details[open] > summary .show-when-closed {
     justify-content: space-between;
     gap: 16px;
     margin-top: 8px;
-    text-align: right;
+    text-align: end;
   }
   :where(.table-stack-sm td[data-label])::before {
     content: attr(data-label);
     color: var(--color-text-muted);
-    text-align: left;
+    text-align: start;
   }
   .table-stack-sm tr:has(.expand-row:not([open])) > td[data-label] {
     display: none;
@@ -1393,13 +1426,13 @@ h6 {
 }
 
 ul, ol {
-  padding-left: 20px;
+  padding-inline-start: 20px;
   margin: 0;
 }
 
 .ul-unstyled {
   list-style: none;
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 
 code {
@@ -2412,8 +2445,7 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .border-y {
-  border-right-style: solid;
-  border-left-style: solid;
+  border-inline-style: solid;
 }
 
 .border-top {
@@ -2421,7 +2453,7 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .border-right {
-  border-right-style: solid;
+  border-inline-end-style: solid;
 }
 
 .border-bottom {
@@ -2429,7 +2461,7 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .border-left {
-  border-left-style: solid;
+  border-inline-start-style: solid;
 }
 
 .border-width-2 {
@@ -3108,39 +3140,39 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .rounded-top-0 {
-  border-top-left-radius: 0px;
-  border-top-right-radius: 0px;
+  border-start-start-radius: 0px;
+  border-start-end-radius: 0px;
 }
 
 .rounded-right-0 {
-  border-top-right-radius: 0px;
-  border-bottom-right-radius: 0px;
+  border-start-end-radius: 0px;
+  border-end-end-radius: 0px;
 }
 
 .rounded-bottom-0 {
-  border-bottom-left-radius: 0px;
-  border-bottom-right-radius: 0px;
+  border-end-start-radius: 0px;
+  border-end-end-radius: 0px;
 }
 
 .rounded-left-0 {
-  border-top-left-radius: 0px;
-  border-bottom-left-radius: 0px;
+  border-start-start-radius: 0px;
+  border-end-start-radius: 0px;
 }
 
 .rounded-top-left-0 {
-  border-top-left-radius: 0px;
+  border-start-start-radius: 0px;
 }
 
 .rounded-top-right-0 {
-  border-top-right-radius: 0px;
+  border-start-end-radius: 0px;
 }
 
 .rounded-bottom-left-0 {
-  border-bottom-left-radius: 0px;
+  border-end-start-radius: 0px;
 }
 
 .rounded-bottom-right-0 {
-  border-bottom-right-radius: 0px;
+  border-end-end-radius: 0px;
 }
 
 .rounded-4 {
@@ -3148,39 +3180,39 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .rounded-top-4 {
-  border-top-left-radius: 4px;
-  border-top-right-radius: 4px;
+  border-start-start-radius: 4px;
+  border-start-end-radius: 4px;
 }
 
 .rounded-right-4 {
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
 }
 
 .rounded-bottom-4 {
-  border-bottom-left-radius: 4px;
-  border-bottom-right-radius: 4px;
+  border-end-start-radius: 4px;
+  border-end-end-radius: 4px;
 }
 
 .rounded-left-4 {
-  border-top-left-radius: 4px;
-  border-bottom-left-radius: 4px;
+  border-start-start-radius: 4px;
+  border-end-start-radius: 4px;
 }
 
 .rounded-top-left-4 {
-  border-top-left-radius: 4px;
+  border-start-start-radius: 4px;
 }
 
 .rounded-top-right-4 {
-  border-top-right-radius: 4px;
+  border-start-end-radius: 4px;
 }
 
 .rounded-bottom-left-4 {
-  border-bottom-left-radius: 4px;
+  border-end-start-radius: 4px;
 }
 
 .rounded-bottom-right-4 {
-  border-bottom-right-radius: 4px;
+  border-end-end-radius: 4px;
 }
 
 .rounded-8 {
@@ -3188,39 +3220,39 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .rounded-top-8 {
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
+  border-start-start-radius: 8px;
+  border-start-end-radius: 8px;
 }
 
 .rounded-right-8 {
-  border-top-right-radius: 8px;
-  border-bottom-right-radius: 8px;
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
 }
 
 .rounded-bottom-8 {
-  border-bottom-left-radius: 8px;
-  border-bottom-right-radius: 8px;
+  border-end-start-radius: 8px;
+  border-end-end-radius: 8px;
 }
 
 .rounded-left-8 {
-  border-top-left-radius: 8px;
-  border-bottom-left-radius: 8px;
+  border-start-start-radius: 8px;
+  border-end-start-radius: 8px;
 }
 
 .rounded-top-left-8 {
-  border-top-left-radius: 8px;
+  border-start-start-radius: 8px;
 }
 
 .rounded-top-right-8 {
-  border-top-right-radius: 8px;
+  border-start-end-radius: 8px;
 }
 
 .rounded-bottom-left-8 {
-  border-bottom-left-radius: 8px;
+  border-end-start-radius: 8px;
 }
 
 .rounded-bottom-right-8 {
-  border-bottom-right-radius: 8px;
+  border-end-end-radius: 8px;
 }
 
 .rounded-12 {
@@ -3228,39 +3260,39 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .rounded-top-12 {
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
+  border-start-start-radius: 12px;
+  border-start-end-radius: 12px;
 }
 
 .rounded-right-12 {
-  border-top-right-radius: 12px;
-  border-bottom-right-radius: 12px;
+  border-start-end-radius: 12px;
+  border-end-end-radius: 12px;
 }
 
 .rounded-bottom-12 {
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
+  border-end-start-radius: 12px;
+  border-end-end-radius: 12px;
 }
 
 .rounded-left-12 {
-  border-top-left-radius: 12px;
-  border-bottom-left-radius: 12px;
+  border-start-start-radius: 12px;
+  border-end-start-radius: 12px;
 }
 
 .rounded-top-left-12 {
-  border-top-left-radius: 12px;
+  border-start-start-radius: 12px;
 }
 
 .rounded-top-right-12 {
-  border-top-right-radius: 12px;
+  border-start-end-radius: 12px;
 }
 
 .rounded-bottom-left-12 {
-  border-bottom-left-radius: 12px;
+  border-end-start-radius: 12px;
 }
 
 .rounded-bottom-right-12 {
-  border-bottom-right-radius: 12px;
+  border-end-end-radius: 12px;
 }
 
 .rounded-16 {
@@ -3268,39 +3300,39 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .rounded-top-16 {
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
+  border-start-start-radius: 16px;
+  border-start-end-radius: 16px;
 }
 
 .rounded-right-16 {
-  border-top-right-radius: 16px;
-  border-bottom-right-radius: 16px;
+  border-start-end-radius: 16px;
+  border-end-end-radius: 16px;
 }
 
 .rounded-bottom-16 {
-  border-bottom-left-radius: 16px;
-  border-bottom-right-radius: 16px;
+  border-end-start-radius: 16px;
+  border-end-end-radius: 16px;
 }
 
 .rounded-left-16 {
-  border-top-left-radius: 16px;
-  border-bottom-left-radius: 16px;
+  border-start-start-radius: 16px;
+  border-end-start-radius: 16px;
 }
 
 .rounded-top-left-16 {
-  border-top-left-radius: 16px;
+  border-start-start-radius: 16px;
 }
 
 .rounded-top-right-16 {
-  border-top-right-radius: 16px;
+  border-start-end-radius: 16px;
 }
 
 .rounded-bottom-left-16 {
-  border-bottom-left-radius: 16px;
+  border-end-start-radius: 16px;
 }
 
 .rounded-bottom-right-16 {
-  border-bottom-right-radius: 16px;
+  border-end-end-radius: 16px;
 }
 
 .rounded-20 {
@@ -3308,39 +3340,39 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .rounded-top-20 {
-  border-top-left-radius: 20px;
-  border-top-right-radius: 20px;
+  border-start-start-radius: 20px;
+  border-start-end-radius: 20px;
 }
 
 .rounded-right-20 {
-  border-top-right-radius: 20px;
-  border-bottom-right-radius: 20px;
+  border-start-end-radius: 20px;
+  border-end-end-radius: 20px;
 }
 
 .rounded-bottom-20 {
-  border-bottom-left-radius: 20px;
-  border-bottom-right-radius: 20px;
+  border-end-start-radius: 20px;
+  border-end-end-radius: 20px;
 }
 
 .rounded-left-20 {
-  border-top-left-radius: 20px;
-  border-bottom-left-radius: 20px;
+  border-start-start-radius: 20px;
+  border-end-start-radius: 20px;
 }
 
 .rounded-top-left-20 {
-  border-top-left-radius: 20px;
+  border-start-start-radius: 20px;
 }
 
 .rounded-top-right-20 {
-  border-top-right-radius: 20px;
+  border-start-end-radius: 20px;
 }
 
 .rounded-bottom-left-20 {
-  border-bottom-left-radius: 20px;
+  border-end-start-radius: 20px;
 }
 
 .rounded-bottom-right-20 {
-  border-bottom-right-radius: 20px;
+  border-end-end-radius: 20px;
 }
 
 @media (max-width: 1200px) {
@@ -3473,13 +3505,11 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .flex-gutter-x-0 {
-  margin-left: 0px;
-  margin-right: 0px;
+  margin-inline: 0px;
   max-width: none;
 }
 .flex-gutter-x-0 > * {
-  padding-left: 0px;
-  padding-right: 0px;
+  padding-inline: 0px;
 }
 
 .flex-gutter-y-0 {
@@ -3500,13 +3530,11 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .flex-gutter-x-4 {
-  margin-left: -2px;
-  margin-right: -2px;
+  margin-inline: -2px;
   max-width: none;
 }
 .flex-gutter-x-4 > * {
-  padding-left: 2px;
-  padding-right: 2px;
+  padding-inline: 2px;
 }
 
 .flex-gutter-y-4 {
@@ -3527,13 +3555,11 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .flex-gutter-x-8 {
-  margin-left: -4px;
-  margin-right: -4px;
+  margin-inline: -4px;
   max-width: none;
 }
 .flex-gutter-x-8 > * {
-  padding-left: 4px;
-  padding-right: 4px;
+  padding-inline: 4px;
 }
 
 .flex-gutter-y-8 {
@@ -3554,13 +3580,11 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .flex-gutter-x-12 {
-  margin-left: -6px;
-  margin-right: -6px;
+  margin-inline: -6px;
   max-width: none;
 }
 .flex-gutter-x-12 > * {
-  padding-left: 6px;
-  padding-right: 6px;
+  padding-inline: 6px;
 }
 
 .flex-gutter-y-12 {
@@ -3581,13 +3605,11 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .flex-gutter-x-16 {
-  margin-left: -8px;
-  margin-right: -8px;
+  margin-inline: -8px;
   max-width: none;
 }
 .flex-gutter-x-16 > * {
-  padding-left: 8px;
-  padding-right: 8px;
+  padding-inline: 8px;
 }
 
 .flex-gutter-y-16 {
@@ -3608,13 +3630,11 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .flex-gutter-x-20 {
-  margin-left: -10px;
-  margin-right: -10px;
+  margin-inline: -10px;
   max-width: none;
 }
 .flex-gutter-x-20 > * {
-  padding-left: 10px;
-  padding-right: 10px;
+  padding-inline: 10px;
 }
 
 .flex-gutter-y-20 {
@@ -3635,13 +3655,11 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .flex-gutter-x-24 {
-  margin-left: -12px;
-  margin-right: -12px;
+  margin-inline: -12px;
   max-width: none;
 }
 .flex-gutter-x-24 > * {
-  padding-left: 12px;
-  padding-right: 12px;
+  padding-inline: 12px;
 }
 
 .flex-gutter-y-24 {
@@ -3662,13 +3680,11 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .flex-gutter-x-32 {
-  margin-left: -16px;
-  margin-right: -16px;
+  margin-inline: -16px;
   max-width: none;
 }
 .flex-gutter-x-32 > * {
-  padding-left: 16px;
-  padding-right: 16px;
+  padding-inline: 16px;
 }
 
 .flex-gutter-y-32 {
@@ -3689,13 +3705,11 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .flex-gutter-x-40 {
-  margin-left: -20px;
-  margin-right: -20px;
+  margin-inline: -20px;
   max-width: none;
 }
 .flex-gutter-x-40 > * {
-  padding-left: 20px;
-  padding-right: 20px;
+  padding-inline: 20px;
 }
 
 .flex-gutter-y-40 {
@@ -3973,13 +3987,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 0px;
   }
   .flex-gutter-x-0-lg {
-    margin-left: 0px;
-    margin-right: 0px;
+    margin-inline: 0px;
     max-width: none;
   }
   .flex-gutter-x-0-lg > * {
-    padding-left: 0px;
-    padding-right: 0px;
+    padding-inline: 0px;
   }
   .flex-gutter-y-0-lg {
     margin-top: 0px;
@@ -3997,13 +4009,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 2px;
   }
   .flex-gutter-x-4-lg {
-    margin-left: -2px;
-    margin-right: -2px;
+    margin-inline: -2px;
     max-width: none;
   }
   .flex-gutter-x-4-lg > * {
-    padding-left: 2px;
-    padding-right: 2px;
+    padding-inline: 2px;
   }
   .flex-gutter-y-4-lg {
     margin-top: -2px;
@@ -4021,13 +4031,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 4px;
   }
   .flex-gutter-x-8-lg {
-    margin-left: -4px;
-    margin-right: -4px;
+    margin-inline: -4px;
     max-width: none;
   }
   .flex-gutter-x-8-lg > * {
-    padding-left: 4px;
-    padding-right: 4px;
+    padding-inline: 4px;
   }
   .flex-gutter-y-8-lg {
     margin-top: -4px;
@@ -4045,13 +4053,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 6px;
   }
   .flex-gutter-x-12-lg {
-    margin-left: -6px;
-    margin-right: -6px;
+    margin-inline: -6px;
     max-width: none;
   }
   .flex-gutter-x-12-lg > * {
-    padding-left: 6px;
-    padding-right: 6px;
+    padding-inline: 6px;
   }
   .flex-gutter-y-12-lg {
     margin-top: -6px;
@@ -4069,13 +4075,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 8px;
   }
   .flex-gutter-x-16-lg {
-    margin-left: -8px;
-    margin-right: -8px;
+    margin-inline: -8px;
     max-width: none;
   }
   .flex-gutter-x-16-lg > * {
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-inline: 8px;
   }
   .flex-gutter-y-16-lg {
     margin-top: -8px;
@@ -4093,13 +4097,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 10px;
   }
   .flex-gutter-x-20-lg {
-    margin-left: -10px;
-    margin-right: -10px;
+    margin-inline: -10px;
     max-width: none;
   }
   .flex-gutter-x-20-lg > * {
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-inline: 10px;
   }
   .flex-gutter-y-20-lg {
     margin-top: -10px;
@@ -4117,13 +4119,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 12px;
   }
   .flex-gutter-x-24-lg {
-    margin-left: -12px;
-    margin-right: -12px;
+    margin-inline: -12px;
     max-width: none;
   }
   .flex-gutter-x-24-lg > * {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-inline: 12px;
   }
   .flex-gutter-y-24-lg {
     margin-top: -12px;
@@ -4141,13 +4141,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 16px;
   }
   .flex-gutter-x-32-lg {
-    margin-left: -16px;
-    margin-right: -16px;
+    margin-inline: -16px;
     max-width: none;
   }
   .flex-gutter-x-32-lg > * {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-inline: 16px;
   }
   .flex-gutter-y-32-lg {
     margin-top: -16px;
@@ -4165,13 +4163,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 20px;
   }
   .flex-gutter-x-40-lg {
-    margin-left: -20px;
-    margin-right: -20px;
+    margin-inline: -20px;
     max-width: none;
   }
   .flex-gutter-x-40-lg > * {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-inline: 20px;
   }
   .flex-gutter-y-40-lg {
     margin-top: -20px;
@@ -4402,13 +4398,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 0px;
   }
   .flex-gutter-x-0-md {
-    margin-left: 0px;
-    margin-right: 0px;
+    margin-inline: 0px;
     max-width: none;
   }
   .flex-gutter-x-0-md > * {
-    padding-left: 0px;
-    padding-right: 0px;
+    padding-inline: 0px;
   }
   .flex-gutter-y-0-md {
     margin-top: 0px;
@@ -4426,13 +4420,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 2px;
   }
   .flex-gutter-x-4-md {
-    margin-left: -2px;
-    margin-right: -2px;
+    margin-inline: -2px;
     max-width: none;
   }
   .flex-gutter-x-4-md > * {
-    padding-left: 2px;
-    padding-right: 2px;
+    padding-inline: 2px;
   }
   .flex-gutter-y-4-md {
     margin-top: -2px;
@@ -4450,13 +4442,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 4px;
   }
   .flex-gutter-x-8-md {
-    margin-left: -4px;
-    margin-right: -4px;
+    margin-inline: -4px;
     max-width: none;
   }
   .flex-gutter-x-8-md > * {
-    padding-left: 4px;
-    padding-right: 4px;
+    padding-inline: 4px;
   }
   .flex-gutter-y-8-md {
     margin-top: -4px;
@@ -4474,13 +4464,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 6px;
   }
   .flex-gutter-x-12-md {
-    margin-left: -6px;
-    margin-right: -6px;
+    margin-inline: -6px;
     max-width: none;
   }
   .flex-gutter-x-12-md > * {
-    padding-left: 6px;
-    padding-right: 6px;
+    padding-inline: 6px;
   }
   .flex-gutter-y-12-md {
     margin-top: -6px;
@@ -4498,13 +4486,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 8px;
   }
   .flex-gutter-x-16-md {
-    margin-left: -8px;
-    margin-right: -8px;
+    margin-inline: -8px;
     max-width: none;
   }
   .flex-gutter-x-16-md > * {
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-inline: 8px;
   }
   .flex-gutter-y-16-md {
     margin-top: -8px;
@@ -4522,13 +4508,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 10px;
   }
   .flex-gutter-x-20-md {
-    margin-left: -10px;
-    margin-right: -10px;
+    margin-inline: -10px;
     max-width: none;
   }
   .flex-gutter-x-20-md > * {
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-inline: 10px;
   }
   .flex-gutter-y-20-md {
     margin-top: -10px;
@@ -4546,13 +4530,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 12px;
   }
   .flex-gutter-x-24-md {
-    margin-left: -12px;
-    margin-right: -12px;
+    margin-inline: -12px;
     max-width: none;
   }
   .flex-gutter-x-24-md > * {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-inline: 12px;
   }
   .flex-gutter-y-24-md {
     margin-top: -12px;
@@ -4570,13 +4552,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 16px;
   }
   .flex-gutter-x-32-md {
-    margin-left: -16px;
-    margin-right: -16px;
+    margin-inline: -16px;
     max-width: none;
   }
   .flex-gutter-x-32-md > * {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-inline: 16px;
   }
   .flex-gutter-y-32-md {
     margin-top: -16px;
@@ -4594,13 +4574,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 20px;
   }
   .flex-gutter-x-40-md {
-    margin-left: -20px;
-    margin-right: -20px;
+    margin-inline: -20px;
     max-width: none;
   }
   .flex-gutter-x-40-md > * {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-inline: 20px;
   }
   .flex-gutter-y-40-md {
     margin-top: -20px;
@@ -4831,13 +4809,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 0px;
   }
   .flex-gutter-x-0-sm {
-    margin-left: 0px;
-    margin-right: 0px;
+    margin-inline: 0px;
     max-width: none;
   }
   .flex-gutter-x-0-sm > * {
-    padding-left: 0px;
-    padding-right: 0px;
+    padding-inline: 0px;
   }
   .flex-gutter-y-0-sm {
     margin-top: 0px;
@@ -4855,13 +4831,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 2px;
   }
   .flex-gutter-x-4-sm {
-    margin-left: -2px;
-    margin-right: -2px;
+    margin-inline: -2px;
     max-width: none;
   }
   .flex-gutter-x-4-sm > * {
-    padding-left: 2px;
-    padding-right: 2px;
+    padding-inline: 2px;
   }
   .flex-gutter-y-4-sm {
     margin-top: -2px;
@@ -4879,13 +4853,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 4px;
   }
   .flex-gutter-x-8-sm {
-    margin-left: -4px;
-    margin-right: -4px;
+    margin-inline: -4px;
     max-width: none;
   }
   .flex-gutter-x-8-sm > * {
-    padding-left: 4px;
-    padding-right: 4px;
+    padding-inline: 4px;
   }
   .flex-gutter-y-8-sm {
     margin-top: -4px;
@@ -4903,13 +4875,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 6px;
   }
   .flex-gutter-x-12-sm {
-    margin-left: -6px;
-    margin-right: -6px;
+    margin-inline: -6px;
     max-width: none;
   }
   .flex-gutter-x-12-sm > * {
-    padding-left: 6px;
-    padding-right: 6px;
+    padding-inline: 6px;
   }
   .flex-gutter-y-12-sm {
     margin-top: -6px;
@@ -4927,13 +4897,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 8px;
   }
   .flex-gutter-x-16-sm {
-    margin-left: -8px;
-    margin-right: -8px;
+    margin-inline: -8px;
     max-width: none;
   }
   .flex-gutter-x-16-sm > * {
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-inline: 8px;
   }
   .flex-gutter-y-16-sm {
     margin-top: -8px;
@@ -4951,13 +4919,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 10px;
   }
   .flex-gutter-x-20-sm {
-    margin-left: -10px;
-    margin-right: -10px;
+    margin-inline: -10px;
     max-width: none;
   }
   .flex-gutter-x-20-sm > * {
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-inline: 10px;
   }
   .flex-gutter-y-20-sm {
     margin-top: -10px;
@@ -4975,13 +4941,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 12px;
   }
   .flex-gutter-x-24-sm {
-    margin-left: -12px;
-    margin-right: -12px;
+    margin-inline: -12px;
     max-width: none;
   }
   .flex-gutter-x-24-sm > * {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-inline: 12px;
   }
   .flex-gutter-y-24-sm {
     margin-top: -12px;
@@ -4999,13 +4963,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 16px;
   }
   .flex-gutter-x-32-sm {
-    margin-left: -16px;
-    margin-right: -16px;
+    margin-inline: -16px;
     max-width: none;
   }
   .flex-gutter-x-32-sm > * {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-inline: 16px;
   }
   .flex-gutter-y-32-sm {
     margin-top: -16px;
@@ -5023,13 +4985,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 20px;
   }
   .flex-gutter-x-40-sm {
-    margin-left: -20px;
-    margin-right: -20px;
+    margin-inline: -20px;
     max-width: none;
   }
   .flex-gutter-x-40-sm > * {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-inline: 20px;
   }
   .flex-gutter-y-40-sm {
     margin-top: -20px;
@@ -5260,13 +5220,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 0px;
   }
   .flex-gutter-x-0-xs {
-    margin-left: 0px;
-    margin-right: 0px;
+    margin-inline: 0px;
     max-width: none;
   }
   .flex-gutter-x-0-xs > * {
-    padding-left: 0px;
-    padding-right: 0px;
+    padding-inline: 0px;
   }
   .flex-gutter-y-0-xs {
     margin-top: 0px;
@@ -5284,13 +5242,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 2px;
   }
   .flex-gutter-x-4-xs {
-    margin-left: -2px;
-    margin-right: -2px;
+    margin-inline: -2px;
     max-width: none;
   }
   .flex-gutter-x-4-xs > * {
-    padding-left: 2px;
-    padding-right: 2px;
+    padding-inline: 2px;
   }
   .flex-gutter-y-4-xs {
     margin-top: -2px;
@@ -5308,13 +5264,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 4px;
   }
   .flex-gutter-x-8-xs {
-    margin-left: -4px;
-    margin-right: -4px;
+    margin-inline: -4px;
     max-width: none;
   }
   .flex-gutter-x-8-xs > * {
-    padding-left: 4px;
-    padding-right: 4px;
+    padding-inline: 4px;
   }
   .flex-gutter-y-8-xs {
     margin-top: -4px;
@@ -5332,13 +5286,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 6px;
   }
   .flex-gutter-x-12-xs {
-    margin-left: -6px;
-    margin-right: -6px;
+    margin-inline: -6px;
     max-width: none;
   }
   .flex-gutter-x-12-xs > * {
-    padding-left: 6px;
-    padding-right: 6px;
+    padding-inline: 6px;
   }
   .flex-gutter-y-12-xs {
     margin-top: -6px;
@@ -5356,13 +5308,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 8px;
   }
   .flex-gutter-x-16-xs {
-    margin-left: -8px;
-    margin-right: -8px;
+    margin-inline: -8px;
     max-width: none;
   }
   .flex-gutter-x-16-xs > * {
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-inline: 8px;
   }
   .flex-gutter-y-16-xs {
     margin-top: -8px;
@@ -5380,13 +5330,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 10px;
   }
   .flex-gutter-x-20-xs {
-    margin-left: -10px;
-    margin-right: -10px;
+    margin-inline: -10px;
     max-width: none;
   }
   .flex-gutter-x-20-xs > * {
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-inline: 10px;
   }
   .flex-gutter-y-20-xs {
     margin-top: -10px;
@@ -5404,13 +5352,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 12px;
   }
   .flex-gutter-x-24-xs {
-    margin-left: -12px;
-    margin-right: -12px;
+    margin-inline: -12px;
     max-width: none;
   }
   .flex-gutter-x-24-xs > * {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-inline: 12px;
   }
   .flex-gutter-y-24-xs {
     margin-top: -12px;
@@ -5428,13 +5374,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 16px;
   }
   .flex-gutter-x-32-xs {
-    margin-left: -16px;
-    margin-right: -16px;
+    margin-inline: -16px;
     max-width: none;
   }
   .flex-gutter-x-32-xs > * {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-inline: 16px;
   }
   .flex-gutter-y-32-xs {
     margin-top: -16px;
@@ -5452,13 +5396,11 @@ a:where(.a:not(.a-color-reset)),
     padding: 20px;
   }
   .flex-gutter-x-40-xs {
-    margin-left: -20px;
-    margin-right: -20px;
+    margin-inline: -20px;
     max-width: none;
   }
   .flex-gutter-x-40-xs > * {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-inline: 20px;
   }
   .flex-gutter-y-40-xs {
     margin-top: -20px;
@@ -5931,7 +5873,7 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .right-0 {
-  right: 0;
+  inset-inline-end: 0;
 }
 
 .bottom-0 {
@@ -5939,7 +5881,7 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .left-0 {
-  left: 0;
+  inset-inline-start: 0;
 }
 
 .top-100 {
@@ -5947,7 +5889,7 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .right-100 {
-  right: 100%;
+  inset-inline-end: 100%;
 }
 
 .bottom-100 {
@@ -5955,7 +5897,7 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .left-100 {
-  left: 100%;
+  inset-inline-start: 100%;
 }
 
 .top-auto {
@@ -5963,7 +5905,7 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .right-auto {
-  right: auto;
+  inset-inline-end: auto;
 }
 
 .bottom-auto {
@@ -5971,7 +5913,7 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .left-auto {
-  left: auto;
+  inset-inline-start: auto;
 }
 
 .center-x {
@@ -6019,37 +5961,37 @@ a:where(.a:not(.a-color-reset)),
     top: 0;
   }
   .right-0-lg {
-    right: 0;
+    inset-inline-end: 0;
   }
   .bottom-0-lg {
     bottom: 0;
   }
   .left-0-lg {
-    left: 0;
+    inset-inline-start: 0;
   }
   .top-100-lg {
     top: 100%;
   }
   .right-100-lg {
-    right: 100%;
+    inset-inline-end: 100%;
   }
   .bottom-100-lg {
     bottom: 100%;
   }
   .left-100-lg {
-    left: 100%;
+    inset-inline-start: 100%;
   }
   .top-auto-lg {
     top: auto;
   }
   .right-auto-lg {
-    right: auto;
+    inset-inline-end: auto;
   }
   .bottom-auto-lg {
     bottom: auto;
   }
   .left-auto-lg {
-    left: auto;
+    inset-inline-start: auto;
   }
   .center-x-lg {
     left: 50%;
@@ -6094,37 +6036,37 @@ a:where(.a:not(.a-color-reset)),
     top: 0;
   }
   .right-0-md {
-    right: 0;
+    inset-inline-end: 0;
   }
   .bottom-0-md {
     bottom: 0;
   }
   .left-0-md {
-    left: 0;
+    inset-inline-start: 0;
   }
   .top-100-md {
     top: 100%;
   }
   .right-100-md {
-    right: 100%;
+    inset-inline-end: 100%;
   }
   .bottom-100-md {
     bottom: 100%;
   }
   .left-100-md {
-    left: 100%;
+    inset-inline-start: 100%;
   }
   .top-auto-md {
     top: auto;
   }
   .right-auto-md {
-    right: auto;
+    inset-inline-end: auto;
   }
   .bottom-auto-md {
     bottom: auto;
   }
   .left-auto-md {
-    left: auto;
+    inset-inline-start: auto;
   }
   .center-x-md {
     left: 50%;
@@ -6169,37 +6111,37 @@ a:where(.a:not(.a-color-reset)),
     top: 0;
   }
   .right-0-sm {
-    right: 0;
+    inset-inline-end: 0;
   }
   .bottom-0-sm {
     bottom: 0;
   }
   .left-0-sm {
-    left: 0;
+    inset-inline-start: 0;
   }
   .top-100-sm {
     top: 100%;
   }
   .right-100-sm {
-    right: 100%;
+    inset-inline-end: 100%;
   }
   .bottom-100-sm {
     bottom: 100%;
   }
   .left-100-sm {
-    left: 100%;
+    inset-inline-start: 100%;
   }
   .top-auto-sm {
     top: auto;
   }
   .right-auto-sm {
-    right: auto;
+    inset-inline-end: auto;
   }
   .bottom-auto-sm {
     bottom: auto;
   }
   .left-auto-sm {
-    left: auto;
+    inset-inline-start: auto;
   }
   .center-x-sm {
     left: 50%;
@@ -6244,37 +6186,37 @@ a:where(.a:not(.a-color-reset)),
     top: 0;
   }
   .right-0-xs {
-    right: 0;
+    inset-inline-end: 0;
   }
   .bottom-0-xs {
     bottom: 0;
   }
   .left-0-xs {
-    left: 0;
+    inset-inline-start: 0;
   }
   .top-100-xs {
     top: 100%;
   }
   .right-100-xs {
-    right: 100%;
+    inset-inline-end: 100%;
   }
   .bottom-100-xs {
     bottom: 100%;
   }
   .left-100-xs {
-    left: 100%;
+    inset-inline-start: 100%;
   }
   .top-auto-xs {
     top: auto;
   }
   .right-auto-xs {
-    right: auto;
+    inset-inline-end: auto;
   }
   .bottom-auto-xs {
     bottom: auto;
   }
   .left-auto-xs {
-    left: auto;
+    inset-inline-start: auto;
   }
   .center-x-xs {
     left: 50%;
@@ -6328,6 +6270,10 @@ a:where(.a:not(.a-color-reset)),
 
 .z-unset {
   z-index: unset;
+}
+
+:root:has(.sticky.top-0) {
+  scroll-padding-top: var(--scroll-offset, 80px);
 }
 
 .shadow-none {
@@ -7109,88 +7055,71 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .margin-x-0 {
-  margin-left: 0px;
-  margin-right: 0px;
+  margin-inline: 0px;
 }
 
 .margin-x-2 {
-  margin-left: 2px;
-  margin-right: 2px;
+  margin-inline: 2px;
 }
 
 .margin-x-4 {
-  margin-left: 4px;
-  margin-right: 4px;
+  margin-inline: 4px;
 }
 
 .margin-x-8 {
-  margin-left: 8px;
-  margin-right: 8px;
+  margin-inline: 8px;
 }
 
 .margin-x-12 {
-  margin-left: 12px;
-  margin-right: 12px;
+  margin-inline: 12px;
 }
 
 .margin-x-16 {
-  margin-left: 16px;
-  margin-right: 16px;
+  margin-inline: 16px;
 }
 
 .margin-x-20 {
-  margin-left: 20px;
-  margin-right: 20px;
+  margin-inline: 20px;
 }
 
 .margin-x-24 {
-  margin-left: 24px;
-  margin-right: 24px;
+  margin-inline: 24px;
 }
 
 .margin-x-32 {
-  margin-left: 32px;
-  margin-right: 32px;
+  margin-inline: 32px;
 }
 
 .margin-x-40 {
-  margin-left: 40px;
-  margin-right: 40px;
+  margin-inline: 40px;
 }
 
 .margin-x-48 {
-  margin-left: 48px;
-  margin-right: 48px;
+  margin-inline: 48px;
 }
 
 .margin-x-60 {
-  margin-left: 60px;
-  margin-right: 60px;
+  margin-inline: 60px;
 }
 
 .margin-x-80 {
-  margin-left: 80px;
-  margin-right: 80px;
+  margin-inline: 80px;
 }
 
 .margin-x-100 {
-  margin-left: 100px;
-  margin-right: 100px;
+  margin-inline: 100px;
 }
 
 .margin-x-120 {
-  margin-left: 120px;
-  margin-right: 120px;
+  margin-inline: 120px;
 }
 
 .margin-x-140 {
-  margin-left: 140px;
-  margin-right: 140px;
+  margin-inline: 140px;
 }
 
 .margin-x-auto {
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline: auto;
 }
 
 .margin-y-0 {
@@ -7347,71 +7276,71 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .margin-right-0 {
-  margin-right: 0px;
+  margin-inline-end: 0px;
 }
 
 .margin-right-2 {
-  margin-right: 2px;
+  margin-inline-end: 2px;
 }
 
 .margin-right-4 {
-  margin-right: 4px;
+  margin-inline-end: 4px;
 }
 
 .margin-right-8 {
-  margin-right: 8px;
+  margin-inline-end: 8px;
 }
 
 .margin-right-12 {
-  margin-right: 12px;
+  margin-inline-end: 12px;
 }
 
 .margin-right-16 {
-  margin-right: 16px;
+  margin-inline-end: 16px;
 }
 
 .margin-right-20 {
-  margin-right: 20px;
+  margin-inline-end: 20px;
 }
 
 .margin-right-24 {
-  margin-right: 24px;
+  margin-inline-end: 24px;
 }
 
 .margin-right-32 {
-  margin-right: 32px;
+  margin-inline-end: 32px;
 }
 
 .margin-right-40 {
-  margin-right: 40px;
+  margin-inline-end: 40px;
 }
 
 .margin-right-48 {
-  margin-right: 48px;
+  margin-inline-end: 48px;
 }
 
 .margin-right-60 {
-  margin-right: 60px;
+  margin-inline-end: 60px;
 }
 
 .margin-right-80 {
-  margin-right: 80px;
+  margin-inline-end: 80px;
 }
 
 .margin-right-100 {
-  margin-right: 100px;
+  margin-inline-end: 100px;
 }
 
 .margin-right-120 {
-  margin-right: 120px;
+  margin-inline-end: 120px;
 }
 
 .margin-right-140 {
-  margin-right: 140px;
+  margin-inline-end: 140px;
 }
 
 .margin-right-auto {
-  margin-right: auto;
+  margin-inline-end: auto;
 }
 
 .margin-bottom-0 {
@@ -7483,71 +7412,71 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .margin-left-0 {
-  margin-left: 0px;
+  margin-inline-start: 0px;
 }
 
 .margin-left-2 {
-  margin-left: 2px;
+  margin-inline-start: 2px;
 }
 
 .margin-left-4 {
-  margin-left: 4px;
+  margin-inline-start: 4px;
 }
 
 .margin-left-8 {
-  margin-left: 8px;
+  margin-inline-start: 8px;
 }
 
 .margin-left-12 {
-  margin-left: 12px;
+  margin-inline-start: 12px;
 }
 
 .margin-left-16 {
-  margin-left: 16px;
+  margin-inline-start: 16px;
 }
 
 .margin-left-20 {
-  margin-left: 20px;
+  margin-inline-start: 20px;
 }
 
 .margin-left-24 {
-  margin-left: 24px;
+  margin-inline-start: 24px;
 }
 
 .margin-left-32 {
-  margin-left: 32px;
+  margin-inline-start: 32px;
 }
 
 .margin-left-40 {
-  margin-left: 40px;
+  margin-inline-start: 40px;
 }
 
 .margin-left-48 {
-  margin-left: 48px;
+  margin-inline-start: 48px;
 }
 
 .margin-left-60 {
-  margin-left: 60px;
+  margin-inline-start: 60px;
 }
 
 .margin-left-80 {
-  margin-left: 80px;
+  margin-inline-start: 80px;
 }
 
 .margin-left-100 {
-  margin-left: 100px;
+  margin-inline-start: 100px;
 }
 
 .margin-left-120 {
-  margin-left: 120px;
+  margin-inline-start: 120px;
 }
 
 .margin-left-140 {
-  margin-left: 140px;
+  margin-inline-start: 140px;
 }
 
 .margin-left-auto {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 @media (max-width: 1200px) {
@@ -7603,72 +7532,55 @@ a:where(.a:not(.a-color-reset)),
     margin: auto;
   }
   .margin-x-0-lg {
-    margin-left: 0px;
-    margin-right: 0px;
+    margin-inline: 0px;
   }
   .margin-x-2-lg {
-    margin-left: 2px;
-    margin-right: 2px;
+    margin-inline: 2px;
   }
   .margin-x-4-lg {
-    margin-left: 4px;
-    margin-right: 4px;
+    margin-inline: 4px;
   }
   .margin-x-8-lg {
-    margin-left: 8px;
-    margin-right: 8px;
+    margin-inline: 8px;
   }
   .margin-x-12-lg {
-    margin-left: 12px;
-    margin-right: 12px;
+    margin-inline: 12px;
   }
   .margin-x-16-lg {
-    margin-left: 16px;
-    margin-right: 16px;
+    margin-inline: 16px;
   }
   .margin-x-20-lg {
-    margin-left: 20px;
-    margin-right: 20px;
+    margin-inline: 20px;
   }
   .margin-x-24-lg {
-    margin-left: 24px;
-    margin-right: 24px;
+    margin-inline: 24px;
   }
   .margin-x-32-lg {
-    margin-left: 32px;
-    margin-right: 32px;
+    margin-inline: 32px;
   }
   .margin-x-40-lg {
-    margin-left: 40px;
-    margin-right: 40px;
+    margin-inline: 40px;
   }
   .margin-x-48-lg {
-    margin-left: 48px;
-    margin-right: 48px;
+    margin-inline: 48px;
   }
   .margin-x-60-lg {
-    margin-left: 60px;
-    margin-right: 60px;
+    margin-inline: 60px;
   }
   .margin-x-80-lg {
-    margin-left: 80px;
-    margin-right: 80px;
+    margin-inline: 80px;
   }
   .margin-x-100-lg {
-    margin-left: 100px;
-    margin-right: 100px;
+    margin-inline: 100px;
   }
   .margin-x-120-lg {
-    margin-left: 120px;
-    margin-right: 120px;
+    margin-inline: 120px;
   }
   .margin-x-140-lg {
-    margin-left: 140px;
-    margin-right: 140px;
+    margin-inline: 140px;
   }
   .margin-x-auto-lg {
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
   }
   .margin-y-0-lg {
     margin-top: 0px;
@@ -7790,55 +7702,55 @@ a:where(.a:not(.a-color-reset)),
     margin-top: auto;
   }
   .margin-right-0-lg {
-    margin-right: 0px;
+    margin-inline-end: 0px;
   }
   .margin-right-2-lg {
-    margin-right: 2px;
+    margin-inline-end: 2px;
   }
   .margin-right-4-lg {
-    margin-right: 4px;
+    margin-inline-end: 4px;
   }
   .margin-right-8-lg {
-    margin-right: 8px;
+    margin-inline-end: 8px;
   }
   .margin-right-12-lg {
-    margin-right: 12px;
+    margin-inline-end: 12px;
   }
   .margin-right-16-lg {
-    margin-right: 16px;
+    margin-inline-end: 16px;
   }
   .margin-right-20-lg {
-    margin-right: 20px;
+    margin-inline-end: 20px;
   }
   .margin-right-24-lg {
-    margin-right: 24px;
+    margin-inline-end: 24px;
   }
   .margin-right-32-lg {
-    margin-right: 32px;
+    margin-inline-end: 32px;
   }
   .margin-right-40-lg {
-    margin-right: 40px;
+    margin-inline-end: 40px;
   }
   .margin-right-48-lg {
-    margin-right: 48px;
+    margin-inline-end: 48px;
   }
   .margin-right-60-lg {
-    margin-right: 60px;
+    margin-inline-end: 60px;
   }
   .margin-right-80-lg {
-    margin-right: 80px;
+    margin-inline-end: 80px;
   }
   .margin-right-100-lg {
-    margin-right: 100px;
+    margin-inline-end: 100px;
   }
   .margin-right-120-lg {
-    margin-right: 120px;
+    margin-inline-end: 120px;
   }
   .margin-right-140-lg {
-    margin-right: 140px;
+    margin-inline-end: 140px;
   }
   .margin-right-auto-lg {
-    margin-right: auto;
+    margin-inline-end: auto;
   }
   .margin-bottom-0-lg {
     margin-bottom: 0px;
@@ -7892,55 +7804,55 @@ a:where(.a:not(.a-color-reset)),
     margin-bottom: auto;
   }
   .margin-left-0-lg {
-    margin-left: 0px;
+    margin-inline-start: 0px;
   }
   .margin-left-2-lg {
-    margin-left: 2px;
+    margin-inline-start: 2px;
   }
   .margin-left-4-lg {
-    margin-left: 4px;
+    margin-inline-start: 4px;
   }
   .margin-left-8-lg {
-    margin-left: 8px;
+    margin-inline-start: 8px;
   }
   .margin-left-12-lg {
-    margin-left: 12px;
+    margin-inline-start: 12px;
   }
   .margin-left-16-lg {
-    margin-left: 16px;
+    margin-inline-start: 16px;
   }
   .margin-left-20-lg {
-    margin-left: 20px;
+    margin-inline-start: 20px;
   }
   .margin-left-24-lg {
-    margin-left: 24px;
+    margin-inline-start: 24px;
   }
   .margin-left-32-lg {
-    margin-left: 32px;
+    margin-inline-start: 32px;
   }
   .margin-left-40-lg {
-    margin-left: 40px;
+    margin-inline-start: 40px;
   }
   .margin-left-48-lg {
-    margin-left: 48px;
+    margin-inline-start: 48px;
   }
   .margin-left-60-lg {
-    margin-left: 60px;
+    margin-inline-start: 60px;
   }
   .margin-left-80-lg {
-    margin-left: 80px;
+    margin-inline-start: 80px;
   }
   .margin-left-100-lg {
-    margin-left: 100px;
+    margin-inline-start: 100px;
   }
   .margin-left-120-lg {
-    margin-left: 120px;
+    margin-inline-start: 120px;
   }
   .margin-left-140-lg {
-    margin-left: 140px;
+    margin-inline-start: 140px;
   }
   .margin-left-auto-lg {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 @media (max-width: 992px) {
@@ -7996,72 +7908,55 @@ a:where(.a:not(.a-color-reset)),
     margin: auto;
   }
   .margin-x-0-md {
-    margin-left: 0px;
-    margin-right: 0px;
+    margin-inline: 0px;
   }
   .margin-x-2-md {
-    margin-left: 2px;
-    margin-right: 2px;
+    margin-inline: 2px;
   }
   .margin-x-4-md {
-    margin-left: 4px;
-    margin-right: 4px;
+    margin-inline: 4px;
   }
   .margin-x-8-md {
-    margin-left: 8px;
-    margin-right: 8px;
+    margin-inline: 8px;
   }
   .margin-x-12-md {
-    margin-left: 12px;
-    margin-right: 12px;
+    margin-inline: 12px;
   }
   .margin-x-16-md {
-    margin-left: 16px;
-    margin-right: 16px;
+    margin-inline: 16px;
   }
   .margin-x-20-md {
-    margin-left: 20px;
-    margin-right: 20px;
+    margin-inline: 20px;
   }
   .margin-x-24-md {
-    margin-left: 24px;
-    margin-right: 24px;
+    margin-inline: 24px;
   }
   .margin-x-32-md {
-    margin-left: 32px;
-    margin-right: 32px;
+    margin-inline: 32px;
   }
   .margin-x-40-md {
-    margin-left: 40px;
-    margin-right: 40px;
+    margin-inline: 40px;
   }
   .margin-x-48-md {
-    margin-left: 48px;
-    margin-right: 48px;
+    margin-inline: 48px;
   }
   .margin-x-60-md {
-    margin-left: 60px;
-    margin-right: 60px;
+    margin-inline: 60px;
   }
   .margin-x-80-md {
-    margin-left: 80px;
-    margin-right: 80px;
+    margin-inline: 80px;
   }
   .margin-x-100-md {
-    margin-left: 100px;
-    margin-right: 100px;
+    margin-inline: 100px;
   }
   .margin-x-120-md {
-    margin-left: 120px;
-    margin-right: 120px;
+    margin-inline: 120px;
   }
   .margin-x-140-md {
-    margin-left: 140px;
-    margin-right: 140px;
+    margin-inline: 140px;
   }
   .margin-x-auto-md {
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
   }
   .margin-y-0-md {
     margin-top: 0px;
@@ -8183,55 +8078,55 @@ a:where(.a:not(.a-color-reset)),
     margin-top: auto;
   }
   .margin-right-0-md {
-    margin-right: 0px;
+    margin-inline-end: 0px;
   }
   .margin-right-2-md {
-    margin-right: 2px;
+    margin-inline-end: 2px;
   }
   .margin-right-4-md {
-    margin-right: 4px;
+    margin-inline-end: 4px;
   }
   .margin-right-8-md {
-    margin-right: 8px;
+    margin-inline-end: 8px;
   }
   .margin-right-12-md {
-    margin-right: 12px;
+    margin-inline-end: 12px;
   }
   .margin-right-16-md {
-    margin-right: 16px;
+    margin-inline-end: 16px;
   }
   .margin-right-20-md {
-    margin-right: 20px;
+    margin-inline-end: 20px;
   }
   .margin-right-24-md {
-    margin-right: 24px;
+    margin-inline-end: 24px;
   }
   .margin-right-32-md {
-    margin-right: 32px;
+    margin-inline-end: 32px;
   }
   .margin-right-40-md {
-    margin-right: 40px;
+    margin-inline-end: 40px;
   }
   .margin-right-48-md {
-    margin-right: 48px;
+    margin-inline-end: 48px;
   }
   .margin-right-60-md {
-    margin-right: 60px;
+    margin-inline-end: 60px;
   }
   .margin-right-80-md {
-    margin-right: 80px;
+    margin-inline-end: 80px;
   }
   .margin-right-100-md {
-    margin-right: 100px;
+    margin-inline-end: 100px;
   }
   .margin-right-120-md {
-    margin-right: 120px;
+    margin-inline-end: 120px;
   }
   .margin-right-140-md {
-    margin-right: 140px;
+    margin-inline-end: 140px;
   }
   .margin-right-auto-md {
-    margin-right: auto;
+    margin-inline-end: auto;
   }
   .margin-bottom-0-md {
     margin-bottom: 0px;
@@ -8285,55 +8180,55 @@ a:where(.a:not(.a-color-reset)),
     margin-bottom: auto;
   }
   .margin-left-0-md {
-    margin-left: 0px;
+    margin-inline-start: 0px;
   }
   .margin-left-2-md {
-    margin-left: 2px;
+    margin-inline-start: 2px;
   }
   .margin-left-4-md {
-    margin-left: 4px;
+    margin-inline-start: 4px;
   }
   .margin-left-8-md {
-    margin-left: 8px;
+    margin-inline-start: 8px;
   }
   .margin-left-12-md {
-    margin-left: 12px;
+    margin-inline-start: 12px;
   }
   .margin-left-16-md {
-    margin-left: 16px;
+    margin-inline-start: 16px;
   }
   .margin-left-20-md {
-    margin-left: 20px;
+    margin-inline-start: 20px;
   }
   .margin-left-24-md {
-    margin-left: 24px;
+    margin-inline-start: 24px;
   }
   .margin-left-32-md {
-    margin-left: 32px;
+    margin-inline-start: 32px;
   }
   .margin-left-40-md {
-    margin-left: 40px;
+    margin-inline-start: 40px;
   }
   .margin-left-48-md {
-    margin-left: 48px;
+    margin-inline-start: 48px;
   }
   .margin-left-60-md {
-    margin-left: 60px;
+    margin-inline-start: 60px;
   }
   .margin-left-80-md {
-    margin-left: 80px;
+    margin-inline-start: 80px;
   }
   .margin-left-100-md {
-    margin-left: 100px;
+    margin-inline-start: 100px;
   }
   .margin-left-120-md {
-    margin-left: 120px;
+    margin-inline-start: 120px;
   }
   .margin-left-140-md {
-    margin-left: 140px;
+    margin-inline-start: 140px;
   }
   .margin-left-auto-md {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 @media (max-width: 768px) {
@@ -8389,72 +8284,55 @@ a:where(.a:not(.a-color-reset)),
     margin: auto;
   }
   .margin-x-0-sm {
-    margin-left: 0px;
-    margin-right: 0px;
+    margin-inline: 0px;
   }
   .margin-x-2-sm {
-    margin-left: 2px;
-    margin-right: 2px;
+    margin-inline: 2px;
   }
   .margin-x-4-sm {
-    margin-left: 4px;
-    margin-right: 4px;
+    margin-inline: 4px;
   }
   .margin-x-8-sm {
-    margin-left: 8px;
-    margin-right: 8px;
+    margin-inline: 8px;
   }
   .margin-x-12-sm {
-    margin-left: 12px;
-    margin-right: 12px;
+    margin-inline: 12px;
   }
   .margin-x-16-sm {
-    margin-left: 16px;
-    margin-right: 16px;
+    margin-inline: 16px;
   }
   .margin-x-20-sm {
-    margin-left: 20px;
-    margin-right: 20px;
+    margin-inline: 20px;
   }
   .margin-x-24-sm {
-    margin-left: 24px;
-    margin-right: 24px;
+    margin-inline: 24px;
   }
   .margin-x-32-sm {
-    margin-left: 32px;
-    margin-right: 32px;
+    margin-inline: 32px;
   }
   .margin-x-40-sm {
-    margin-left: 40px;
-    margin-right: 40px;
+    margin-inline: 40px;
   }
   .margin-x-48-sm {
-    margin-left: 48px;
-    margin-right: 48px;
+    margin-inline: 48px;
   }
   .margin-x-60-sm {
-    margin-left: 60px;
-    margin-right: 60px;
+    margin-inline: 60px;
   }
   .margin-x-80-sm {
-    margin-left: 80px;
-    margin-right: 80px;
+    margin-inline: 80px;
   }
   .margin-x-100-sm {
-    margin-left: 100px;
-    margin-right: 100px;
+    margin-inline: 100px;
   }
   .margin-x-120-sm {
-    margin-left: 120px;
-    margin-right: 120px;
+    margin-inline: 120px;
   }
   .margin-x-140-sm {
-    margin-left: 140px;
-    margin-right: 140px;
+    margin-inline: 140px;
   }
   .margin-x-auto-sm {
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
   }
   .margin-y-0-sm {
     margin-top: 0px;
@@ -8576,55 +8454,55 @@ a:where(.a:not(.a-color-reset)),
     margin-top: auto;
   }
   .margin-right-0-sm {
-    margin-right: 0px;
+    margin-inline-end: 0px;
   }
   .margin-right-2-sm {
-    margin-right: 2px;
+    margin-inline-end: 2px;
   }
   .margin-right-4-sm {
-    margin-right: 4px;
+    margin-inline-end: 4px;
   }
   .margin-right-8-sm {
-    margin-right: 8px;
+    margin-inline-end: 8px;
   }
   .margin-right-12-sm {
-    margin-right: 12px;
+    margin-inline-end: 12px;
   }
   .margin-right-16-sm {
-    margin-right: 16px;
+    margin-inline-end: 16px;
   }
   .margin-right-20-sm {
-    margin-right: 20px;
+    margin-inline-end: 20px;
   }
   .margin-right-24-sm {
-    margin-right: 24px;
+    margin-inline-end: 24px;
   }
   .margin-right-32-sm {
-    margin-right: 32px;
+    margin-inline-end: 32px;
   }
   .margin-right-40-sm {
-    margin-right: 40px;
+    margin-inline-end: 40px;
   }
   .margin-right-48-sm {
-    margin-right: 48px;
+    margin-inline-end: 48px;
   }
   .margin-right-60-sm {
-    margin-right: 60px;
+    margin-inline-end: 60px;
   }
   .margin-right-80-sm {
-    margin-right: 80px;
+    margin-inline-end: 80px;
   }
   .margin-right-100-sm {
-    margin-right: 100px;
+    margin-inline-end: 100px;
   }
   .margin-right-120-sm {
-    margin-right: 120px;
+    margin-inline-end: 120px;
   }
   .margin-right-140-sm {
-    margin-right: 140px;
+    margin-inline-end: 140px;
   }
   .margin-right-auto-sm {
-    margin-right: auto;
+    margin-inline-end: auto;
   }
   .margin-bottom-0-sm {
     margin-bottom: 0px;
@@ -8678,55 +8556,55 @@ a:where(.a:not(.a-color-reset)),
     margin-bottom: auto;
   }
   .margin-left-0-sm {
-    margin-left: 0px;
+    margin-inline-start: 0px;
   }
   .margin-left-2-sm {
-    margin-left: 2px;
+    margin-inline-start: 2px;
   }
   .margin-left-4-sm {
-    margin-left: 4px;
+    margin-inline-start: 4px;
   }
   .margin-left-8-sm {
-    margin-left: 8px;
+    margin-inline-start: 8px;
   }
   .margin-left-12-sm {
-    margin-left: 12px;
+    margin-inline-start: 12px;
   }
   .margin-left-16-sm {
-    margin-left: 16px;
+    margin-inline-start: 16px;
   }
   .margin-left-20-sm {
-    margin-left: 20px;
+    margin-inline-start: 20px;
   }
   .margin-left-24-sm {
-    margin-left: 24px;
+    margin-inline-start: 24px;
   }
   .margin-left-32-sm {
-    margin-left: 32px;
+    margin-inline-start: 32px;
   }
   .margin-left-40-sm {
-    margin-left: 40px;
+    margin-inline-start: 40px;
   }
   .margin-left-48-sm {
-    margin-left: 48px;
+    margin-inline-start: 48px;
   }
   .margin-left-60-sm {
-    margin-left: 60px;
+    margin-inline-start: 60px;
   }
   .margin-left-80-sm {
-    margin-left: 80px;
+    margin-inline-start: 80px;
   }
   .margin-left-100-sm {
-    margin-left: 100px;
+    margin-inline-start: 100px;
   }
   .margin-left-120-sm {
-    margin-left: 120px;
+    margin-inline-start: 120px;
   }
   .margin-left-140-sm {
-    margin-left: 140px;
+    margin-inline-start: 140px;
   }
   .margin-left-auto-sm {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 @media (max-width: 576px) {
@@ -8782,72 +8660,55 @@ a:where(.a:not(.a-color-reset)),
     margin: auto;
   }
   .margin-x-0-xs {
-    margin-left: 0px;
-    margin-right: 0px;
+    margin-inline: 0px;
   }
   .margin-x-2-xs {
-    margin-left: 2px;
-    margin-right: 2px;
+    margin-inline: 2px;
   }
   .margin-x-4-xs {
-    margin-left: 4px;
-    margin-right: 4px;
+    margin-inline: 4px;
   }
   .margin-x-8-xs {
-    margin-left: 8px;
-    margin-right: 8px;
+    margin-inline: 8px;
   }
   .margin-x-12-xs {
-    margin-left: 12px;
-    margin-right: 12px;
+    margin-inline: 12px;
   }
   .margin-x-16-xs {
-    margin-left: 16px;
-    margin-right: 16px;
+    margin-inline: 16px;
   }
   .margin-x-20-xs {
-    margin-left: 20px;
-    margin-right: 20px;
+    margin-inline: 20px;
   }
   .margin-x-24-xs {
-    margin-left: 24px;
-    margin-right: 24px;
+    margin-inline: 24px;
   }
   .margin-x-32-xs {
-    margin-left: 32px;
-    margin-right: 32px;
+    margin-inline: 32px;
   }
   .margin-x-40-xs {
-    margin-left: 40px;
-    margin-right: 40px;
+    margin-inline: 40px;
   }
   .margin-x-48-xs {
-    margin-left: 48px;
-    margin-right: 48px;
+    margin-inline: 48px;
   }
   .margin-x-60-xs {
-    margin-left: 60px;
-    margin-right: 60px;
+    margin-inline: 60px;
   }
   .margin-x-80-xs {
-    margin-left: 80px;
-    margin-right: 80px;
+    margin-inline: 80px;
   }
   .margin-x-100-xs {
-    margin-left: 100px;
-    margin-right: 100px;
+    margin-inline: 100px;
   }
   .margin-x-120-xs {
-    margin-left: 120px;
-    margin-right: 120px;
+    margin-inline: 120px;
   }
   .margin-x-140-xs {
-    margin-left: 140px;
-    margin-right: 140px;
+    margin-inline: 140px;
   }
   .margin-x-auto-xs {
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
   }
   .margin-y-0-xs {
     margin-top: 0px;
@@ -8969,55 +8830,55 @@ a:where(.a:not(.a-color-reset)),
     margin-top: auto;
   }
   .margin-right-0-xs {
-    margin-right: 0px;
+    margin-inline-end: 0px;
   }
   .margin-right-2-xs {
-    margin-right: 2px;
+    margin-inline-end: 2px;
   }
   .margin-right-4-xs {
-    margin-right: 4px;
+    margin-inline-end: 4px;
   }
   .margin-right-8-xs {
-    margin-right: 8px;
+    margin-inline-end: 8px;
   }
   .margin-right-12-xs {
-    margin-right: 12px;
+    margin-inline-end: 12px;
   }
   .margin-right-16-xs {
-    margin-right: 16px;
+    margin-inline-end: 16px;
   }
   .margin-right-20-xs {
-    margin-right: 20px;
+    margin-inline-end: 20px;
   }
   .margin-right-24-xs {
-    margin-right: 24px;
+    margin-inline-end: 24px;
   }
   .margin-right-32-xs {
-    margin-right: 32px;
+    margin-inline-end: 32px;
   }
   .margin-right-40-xs {
-    margin-right: 40px;
+    margin-inline-end: 40px;
   }
   .margin-right-48-xs {
-    margin-right: 48px;
+    margin-inline-end: 48px;
   }
   .margin-right-60-xs {
-    margin-right: 60px;
+    margin-inline-end: 60px;
   }
   .margin-right-80-xs {
-    margin-right: 80px;
+    margin-inline-end: 80px;
   }
   .margin-right-100-xs {
-    margin-right: 100px;
+    margin-inline-end: 100px;
   }
   .margin-right-120-xs {
-    margin-right: 120px;
+    margin-inline-end: 120px;
   }
   .margin-right-140-xs {
-    margin-right: 140px;
+    margin-inline-end: 140px;
   }
   .margin-right-auto-xs {
-    margin-right: auto;
+    margin-inline-end: auto;
   }
   .margin-bottom-0-xs {
     margin-bottom: 0px;
@@ -9071,55 +8932,55 @@ a:where(.a:not(.a-color-reset)),
     margin-bottom: auto;
   }
   .margin-left-0-xs {
-    margin-left: 0px;
+    margin-inline-start: 0px;
   }
   .margin-left-2-xs {
-    margin-left: 2px;
+    margin-inline-start: 2px;
   }
   .margin-left-4-xs {
-    margin-left: 4px;
+    margin-inline-start: 4px;
   }
   .margin-left-8-xs {
-    margin-left: 8px;
+    margin-inline-start: 8px;
   }
   .margin-left-12-xs {
-    margin-left: 12px;
+    margin-inline-start: 12px;
   }
   .margin-left-16-xs {
-    margin-left: 16px;
+    margin-inline-start: 16px;
   }
   .margin-left-20-xs {
-    margin-left: 20px;
+    margin-inline-start: 20px;
   }
   .margin-left-24-xs {
-    margin-left: 24px;
+    margin-inline-start: 24px;
   }
   .margin-left-32-xs {
-    margin-left: 32px;
+    margin-inline-start: 32px;
   }
   .margin-left-40-xs {
-    margin-left: 40px;
+    margin-inline-start: 40px;
   }
   .margin-left-48-xs {
-    margin-left: 48px;
+    margin-inline-start: 48px;
   }
   .margin-left-60-xs {
-    margin-left: 60px;
+    margin-inline-start: 60px;
   }
   .margin-left-80-xs {
-    margin-left: 80px;
+    margin-inline-start: 80px;
   }
   .margin-left-100-xs {
-    margin-left: 100px;
+    margin-inline-start: 100px;
   }
   .margin-left-120-xs {
-    margin-left: 120px;
+    margin-inline-start: 120px;
   }
   .margin-left-140-xs {
-    margin-left: 140px;
+    margin-inline-start: 140px;
   }
   .margin-left-auto-xs {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 .padding-0 {
@@ -9187,83 +9048,67 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .padding-x-0 {
-  padding-left: 0px;
-  padding-right: 0px;
+  padding-inline: 0px;
 }
 
 .padding-x-2 {
-  padding-left: 2px;
-  padding-right: 2px;
+  padding-inline: 2px;
 }
 
 .padding-x-4 {
-  padding-left: 4px;
-  padding-right: 4px;
+  padding-inline: 4px;
 }
 
 .padding-x-8 {
-  padding-left: 8px;
-  padding-right: 8px;
+  padding-inline: 8px;
 }
 
 .padding-x-12 {
-  padding-left: 12px;
-  padding-right: 12px;
+  padding-inline: 12px;
 }
 
 .padding-x-16 {
-  padding-left: 16px;
-  padding-right: 16px;
+  padding-inline: 16px;
 }
 
 .padding-x-20 {
-  padding-left: 20px;
-  padding-right: 20px;
+  padding-inline: 20px;
 }
 
 .padding-x-24 {
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-inline: 24px;
 }
 
 .padding-x-32 {
-  padding-left: 32px;
-  padding-right: 32px;
+  padding-inline: 32px;
 }
 
 .padding-x-40 {
-  padding-left: 40px;
-  padding-right: 40px;
+  padding-inline: 40px;
 }
 
 .padding-x-48 {
-  padding-left: 48px;
-  padding-right: 48px;
+  padding-inline: 48px;
 }
 
 .padding-x-60 {
-  padding-left: 60px;
-  padding-right: 60px;
+  padding-inline: 60px;
 }
 
 .padding-x-80 {
-  padding-left: 80px;
-  padding-right: 80px;
+  padding-inline: 80px;
 }
 
 .padding-x-100 {
-  padding-left: 100px;
-  padding-right: 100px;
+  padding-inline: 100px;
 }
 
 .padding-x-120 {
-  padding-left: 120px;
-  padding-right: 120px;
+  padding-inline: 120px;
 }
 
 .padding-x-140 {
-  padding-left: 140px;
-  padding-right: 140px;
+  padding-inline: 140px;
 }
 
 .padding-y-0 {
@@ -9411,67 +9256,67 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .padding-right-0 {
-  padding-right: 0px;
+  padding-inline-end: 0px;
 }
 
 .padding-right-2 {
-  padding-right: 2px;
+  padding-inline-end: 2px;
 }
 
 .padding-right-4 {
-  padding-right: 4px;
+  padding-inline-end: 4px;
 }
 
 .padding-right-8 {
-  padding-right: 8px;
+  padding-inline-end: 8px;
 }
 
 .padding-right-12 {
-  padding-right: 12px;
+  padding-inline-end: 12px;
 }
 
 .padding-right-16 {
-  padding-right: 16px;
+  padding-inline-end: 16px;
 }
 
 .padding-right-20 {
-  padding-right: 20px;
+  padding-inline-end: 20px;
 }
 
 .padding-right-24 {
-  padding-right: 24px;
+  padding-inline-end: 24px;
 }
 
 .padding-right-32 {
-  padding-right: 32px;
+  padding-inline-end: 32px;
 }
 
 .padding-right-40 {
-  padding-right: 40px;
+  padding-inline-end: 40px;
 }
 
 .padding-right-48 {
-  padding-right: 48px;
+  padding-inline-end: 48px;
 }
 
 .padding-right-60 {
-  padding-right: 60px;
+  padding-inline-end: 60px;
 }
 
 .padding-right-80 {
-  padding-right: 80px;
+  padding-inline-end: 80px;
 }
 
 .padding-right-100 {
-  padding-right: 100px;
+  padding-inline-end: 100px;
 }
 
 .padding-right-120 {
-  padding-right: 120px;
+  padding-inline-end: 120px;
 }
 
 .padding-right-140 {
-  padding-right: 140px;
+  padding-inline-end: 140px;
 }
 
 .padding-bottom-0 {
@@ -9539,67 +9384,67 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .padding-left-0 {
-  padding-left: 0px;
+  padding-inline-start: 0px;
 }
 
 .padding-left-2 {
-  padding-left: 2px;
+  padding-inline-start: 2px;
 }
 
 .padding-left-4 {
-  padding-left: 4px;
+  padding-inline-start: 4px;
 }
 
 .padding-left-8 {
-  padding-left: 8px;
+  padding-inline-start: 8px;
 }
 
 .padding-left-12 {
-  padding-left: 12px;
+  padding-inline-start: 12px;
 }
 
 .padding-left-16 {
-  padding-left: 16px;
+  padding-inline-start: 16px;
 }
 
 .padding-left-20 {
-  padding-left: 20px;
+  padding-inline-start: 20px;
 }
 
 .padding-left-24 {
-  padding-left: 24px;
+  padding-inline-start: 24px;
 }
 
 .padding-left-32 {
-  padding-left: 32px;
+  padding-inline-start: 32px;
 }
 
 .padding-left-40 {
-  padding-left: 40px;
+  padding-inline-start: 40px;
 }
 
 .padding-left-48 {
-  padding-left: 48px;
+  padding-inline-start: 48px;
 }
 
 .padding-left-60 {
-  padding-left: 60px;
+  padding-inline-start: 60px;
 }
 
 .padding-left-80 {
-  padding-left: 80px;
+  padding-inline-start: 80px;
 }
 
 .padding-left-100 {
-  padding-left: 100px;
+  padding-inline-start: 100px;
 }
 
 .padding-left-120 {
-  padding-left: 120px;
+  padding-inline-start: 120px;
 }
 
 .padding-left-140 {
-  padding-left: 140px;
+  padding-inline-start: 140px;
 }
 
 @media (max-width: 1200px) {
@@ -9652,68 +9497,52 @@ a:where(.a:not(.a-color-reset)),
     padding: 140px;
   }
   .padding-x-0-lg {
-    padding-left: 0px;
-    padding-right: 0px;
+    padding-inline: 0px;
   }
   .padding-x-2-lg {
-    padding-left: 2px;
-    padding-right: 2px;
+    padding-inline: 2px;
   }
   .padding-x-4-lg {
-    padding-left: 4px;
-    padding-right: 4px;
+    padding-inline: 4px;
   }
   .padding-x-8-lg {
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-inline: 8px;
   }
   .padding-x-12-lg {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-inline: 12px;
   }
   .padding-x-16-lg {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-inline: 16px;
   }
   .padding-x-20-lg {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-inline: 20px;
   }
   .padding-x-24-lg {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-inline: 24px;
   }
   .padding-x-32-lg {
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-inline: 32px;
   }
   .padding-x-40-lg {
-    padding-left: 40px;
-    padding-right: 40px;
+    padding-inline: 40px;
   }
   .padding-x-48-lg {
-    padding-left: 48px;
-    padding-right: 48px;
+    padding-inline: 48px;
   }
   .padding-x-60-lg {
-    padding-left: 60px;
-    padding-right: 60px;
+    padding-inline: 60px;
   }
   .padding-x-80-lg {
-    padding-left: 80px;
-    padding-right: 80px;
+    padding-inline: 80px;
   }
   .padding-x-100-lg {
-    padding-left: 100px;
-    padding-right: 100px;
+    padding-inline: 100px;
   }
   .padding-x-120-lg {
-    padding-left: 120px;
-    padding-right: 120px;
+    padding-inline: 120px;
   }
   .padding-x-140-lg {
-    padding-left: 140px;
-    padding-right: 140px;
+    padding-inline: 140px;
   }
   .padding-y-0-lg {
     padding-top: 0px;
@@ -9828,52 +9657,52 @@ a:where(.a:not(.a-color-reset)),
     padding-top: 140px;
   }
   .padding-right-0-lg {
-    padding-right: 0px;
+    padding-inline-end: 0px;
   }
   .padding-right-2-lg {
-    padding-right: 2px;
+    padding-inline-end: 2px;
   }
   .padding-right-4-lg {
-    padding-right: 4px;
+    padding-inline-end: 4px;
   }
   .padding-right-8-lg {
-    padding-right: 8px;
+    padding-inline-end: 8px;
   }
   .padding-right-12-lg {
-    padding-right: 12px;
+    padding-inline-end: 12px;
   }
   .padding-right-16-lg {
-    padding-right: 16px;
+    padding-inline-end: 16px;
   }
   .padding-right-20-lg {
-    padding-right: 20px;
+    padding-inline-end: 20px;
   }
   .padding-right-24-lg {
-    padding-right: 24px;
+    padding-inline-end: 24px;
   }
   .padding-right-32-lg {
-    padding-right: 32px;
+    padding-inline-end: 32px;
   }
   .padding-right-40-lg {
-    padding-right: 40px;
+    padding-inline-end: 40px;
   }
   .padding-right-48-lg {
-    padding-right: 48px;
+    padding-inline-end: 48px;
   }
   .padding-right-60-lg {
-    padding-right: 60px;
+    padding-inline-end: 60px;
   }
   .padding-right-80-lg {
-    padding-right: 80px;
+    padding-inline-end: 80px;
   }
   .padding-right-100-lg {
-    padding-right: 100px;
+    padding-inline-end: 100px;
   }
   .padding-right-120-lg {
-    padding-right: 120px;
+    padding-inline-end: 120px;
   }
   .padding-right-140-lg {
-    padding-right: 140px;
+    padding-inline-end: 140px;
   }
   .padding-bottom-0-lg {
     padding-bottom: 0px;
@@ -9924,52 +9753,52 @@ a:where(.a:not(.a-color-reset)),
     padding-bottom: 140px;
   }
   .padding-left-0-lg {
-    padding-left: 0px;
+    padding-inline-start: 0px;
   }
   .padding-left-2-lg {
-    padding-left: 2px;
+    padding-inline-start: 2px;
   }
   .padding-left-4-lg {
-    padding-left: 4px;
+    padding-inline-start: 4px;
   }
   .padding-left-8-lg {
-    padding-left: 8px;
+    padding-inline-start: 8px;
   }
   .padding-left-12-lg {
-    padding-left: 12px;
+    padding-inline-start: 12px;
   }
   .padding-left-16-lg {
-    padding-left: 16px;
+    padding-inline-start: 16px;
   }
   .padding-left-20-lg {
-    padding-left: 20px;
+    padding-inline-start: 20px;
   }
   .padding-left-24-lg {
-    padding-left: 24px;
+    padding-inline-start: 24px;
   }
   .padding-left-32-lg {
-    padding-left: 32px;
+    padding-inline-start: 32px;
   }
   .padding-left-40-lg {
-    padding-left: 40px;
+    padding-inline-start: 40px;
   }
   .padding-left-48-lg {
-    padding-left: 48px;
+    padding-inline-start: 48px;
   }
   .padding-left-60-lg {
-    padding-left: 60px;
+    padding-inline-start: 60px;
   }
   .padding-left-80-lg {
-    padding-left: 80px;
+    padding-inline-start: 80px;
   }
   .padding-left-100-lg {
-    padding-left: 100px;
+    padding-inline-start: 100px;
   }
   .padding-left-120-lg {
-    padding-left: 120px;
+    padding-inline-start: 120px;
   }
   .padding-left-140-lg {
-    padding-left: 140px;
+    padding-inline-start: 140px;
   }
 }
 @media (max-width: 992px) {
@@ -10022,68 +9851,52 @@ a:where(.a:not(.a-color-reset)),
     padding: 140px;
   }
   .padding-x-0-md {
-    padding-left: 0px;
-    padding-right: 0px;
+    padding-inline: 0px;
   }
   .padding-x-2-md {
-    padding-left: 2px;
-    padding-right: 2px;
+    padding-inline: 2px;
   }
   .padding-x-4-md {
-    padding-left: 4px;
-    padding-right: 4px;
+    padding-inline: 4px;
   }
   .padding-x-8-md {
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-inline: 8px;
   }
   .padding-x-12-md {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-inline: 12px;
   }
   .padding-x-16-md {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-inline: 16px;
   }
   .padding-x-20-md {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-inline: 20px;
   }
   .padding-x-24-md {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-inline: 24px;
   }
   .padding-x-32-md {
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-inline: 32px;
   }
   .padding-x-40-md {
-    padding-left: 40px;
-    padding-right: 40px;
+    padding-inline: 40px;
   }
   .padding-x-48-md {
-    padding-left: 48px;
-    padding-right: 48px;
+    padding-inline: 48px;
   }
   .padding-x-60-md {
-    padding-left: 60px;
-    padding-right: 60px;
+    padding-inline: 60px;
   }
   .padding-x-80-md {
-    padding-left: 80px;
-    padding-right: 80px;
+    padding-inline: 80px;
   }
   .padding-x-100-md {
-    padding-left: 100px;
-    padding-right: 100px;
+    padding-inline: 100px;
   }
   .padding-x-120-md {
-    padding-left: 120px;
-    padding-right: 120px;
+    padding-inline: 120px;
   }
   .padding-x-140-md {
-    padding-left: 140px;
-    padding-right: 140px;
+    padding-inline: 140px;
   }
   .padding-y-0-md {
     padding-top: 0px;
@@ -10198,52 +10011,52 @@ a:where(.a:not(.a-color-reset)),
     padding-top: 140px;
   }
   .padding-right-0-md {
-    padding-right: 0px;
+    padding-inline-end: 0px;
   }
   .padding-right-2-md {
-    padding-right: 2px;
+    padding-inline-end: 2px;
   }
   .padding-right-4-md {
-    padding-right: 4px;
+    padding-inline-end: 4px;
   }
   .padding-right-8-md {
-    padding-right: 8px;
+    padding-inline-end: 8px;
   }
   .padding-right-12-md {
-    padding-right: 12px;
+    padding-inline-end: 12px;
   }
   .padding-right-16-md {
-    padding-right: 16px;
+    padding-inline-end: 16px;
   }
   .padding-right-20-md {
-    padding-right: 20px;
+    padding-inline-end: 20px;
   }
   .padding-right-24-md {
-    padding-right: 24px;
+    padding-inline-end: 24px;
   }
   .padding-right-32-md {
-    padding-right: 32px;
+    padding-inline-end: 32px;
   }
   .padding-right-40-md {
-    padding-right: 40px;
+    padding-inline-end: 40px;
   }
   .padding-right-48-md {
-    padding-right: 48px;
+    padding-inline-end: 48px;
   }
   .padding-right-60-md {
-    padding-right: 60px;
+    padding-inline-end: 60px;
   }
   .padding-right-80-md {
-    padding-right: 80px;
+    padding-inline-end: 80px;
   }
   .padding-right-100-md {
-    padding-right: 100px;
+    padding-inline-end: 100px;
   }
   .padding-right-120-md {
-    padding-right: 120px;
+    padding-inline-end: 120px;
   }
   .padding-right-140-md {
-    padding-right: 140px;
+    padding-inline-end: 140px;
   }
   .padding-bottom-0-md {
     padding-bottom: 0px;
@@ -10294,52 +10107,52 @@ a:where(.a:not(.a-color-reset)),
     padding-bottom: 140px;
   }
   .padding-left-0-md {
-    padding-left: 0px;
+    padding-inline-start: 0px;
   }
   .padding-left-2-md {
-    padding-left: 2px;
+    padding-inline-start: 2px;
   }
   .padding-left-4-md {
-    padding-left: 4px;
+    padding-inline-start: 4px;
   }
   .padding-left-8-md {
-    padding-left: 8px;
+    padding-inline-start: 8px;
   }
   .padding-left-12-md {
-    padding-left: 12px;
+    padding-inline-start: 12px;
   }
   .padding-left-16-md {
-    padding-left: 16px;
+    padding-inline-start: 16px;
   }
   .padding-left-20-md {
-    padding-left: 20px;
+    padding-inline-start: 20px;
   }
   .padding-left-24-md {
-    padding-left: 24px;
+    padding-inline-start: 24px;
   }
   .padding-left-32-md {
-    padding-left: 32px;
+    padding-inline-start: 32px;
   }
   .padding-left-40-md {
-    padding-left: 40px;
+    padding-inline-start: 40px;
   }
   .padding-left-48-md {
-    padding-left: 48px;
+    padding-inline-start: 48px;
   }
   .padding-left-60-md {
-    padding-left: 60px;
+    padding-inline-start: 60px;
   }
   .padding-left-80-md {
-    padding-left: 80px;
+    padding-inline-start: 80px;
   }
   .padding-left-100-md {
-    padding-left: 100px;
+    padding-inline-start: 100px;
   }
   .padding-left-120-md {
-    padding-left: 120px;
+    padding-inline-start: 120px;
   }
   .padding-left-140-md {
-    padding-left: 140px;
+    padding-inline-start: 140px;
   }
 }
 @media (max-width: 768px) {
@@ -10392,68 +10205,52 @@ a:where(.a:not(.a-color-reset)),
     padding: 140px;
   }
   .padding-x-0-sm {
-    padding-left: 0px;
-    padding-right: 0px;
+    padding-inline: 0px;
   }
   .padding-x-2-sm {
-    padding-left: 2px;
-    padding-right: 2px;
+    padding-inline: 2px;
   }
   .padding-x-4-sm {
-    padding-left: 4px;
-    padding-right: 4px;
+    padding-inline: 4px;
   }
   .padding-x-8-sm {
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-inline: 8px;
   }
   .padding-x-12-sm {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-inline: 12px;
   }
   .padding-x-16-sm {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-inline: 16px;
   }
   .padding-x-20-sm {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-inline: 20px;
   }
   .padding-x-24-sm {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-inline: 24px;
   }
   .padding-x-32-sm {
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-inline: 32px;
   }
   .padding-x-40-sm {
-    padding-left: 40px;
-    padding-right: 40px;
+    padding-inline: 40px;
   }
   .padding-x-48-sm {
-    padding-left: 48px;
-    padding-right: 48px;
+    padding-inline: 48px;
   }
   .padding-x-60-sm {
-    padding-left: 60px;
-    padding-right: 60px;
+    padding-inline: 60px;
   }
   .padding-x-80-sm {
-    padding-left: 80px;
-    padding-right: 80px;
+    padding-inline: 80px;
   }
   .padding-x-100-sm {
-    padding-left: 100px;
-    padding-right: 100px;
+    padding-inline: 100px;
   }
   .padding-x-120-sm {
-    padding-left: 120px;
-    padding-right: 120px;
+    padding-inline: 120px;
   }
   .padding-x-140-sm {
-    padding-left: 140px;
-    padding-right: 140px;
+    padding-inline: 140px;
   }
   .padding-y-0-sm {
     padding-top: 0px;
@@ -10568,52 +10365,52 @@ a:where(.a:not(.a-color-reset)),
     padding-top: 140px;
   }
   .padding-right-0-sm {
-    padding-right: 0px;
+    padding-inline-end: 0px;
   }
   .padding-right-2-sm {
-    padding-right: 2px;
+    padding-inline-end: 2px;
   }
   .padding-right-4-sm {
-    padding-right: 4px;
+    padding-inline-end: 4px;
   }
   .padding-right-8-sm {
-    padding-right: 8px;
+    padding-inline-end: 8px;
   }
   .padding-right-12-sm {
-    padding-right: 12px;
+    padding-inline-end: 12px;
   }
   .padding-right-16-sm {
-    padding-right: 16px;
+    padding-inline-end: 16px;
   }
   .padding-right-20-sm {
-    padding-right: 20px;
+    padding-inline-end: 20px;
   }
   .padding-right-24-sm {
-    padding-right: 24px;
+    padding-inline-end: 24px;
   }
   .padding-right-32-sm {
-    padding-right: 32px;
+    padding-inline-end: 32px;
   }
   .padding-right-40-sm {
-    padding-right: 40px;
+    padding-inline-end: 40px;
   }
   .padding-right-48-sm {
-    padding-right: 48px;
+    padding-inline-end: 48px;
   }
   .padding-right-60-sm {
-    padding-right: 60px;
+    padding-inline-end: 60px;
   }
   .padding-right-80-sm {
-    padding-right: 80px;
+    padding-inline-end: 80px;
   }
   .padding-right-100-sm {
-    padding-right: 100px;
+    padding-inline-end: 100px;
   }
   .padding-right-120-sm {
-    padding-right: 120px;
+    padding-inline-end: 120px;
   }
   .padding-right-140-sm {
-    padding-right: 140px;
+    padding-inline-end: 140px;
   }
   .padding-bottom-0-sm {
     padding-bottom: 0px;
@@ -10664,52 +10461,52 @@ a:where(.a:not(.a-color-reset)),
     padding-bottom: 140px;
   }
   .padding-left-0-sm {
-    padding-left: 0px;
+    padding-inline-start: 0px;
   }
   .padding-left-2-sm {
-    padding-left: 2px;
+    padding-inline-start: 2px;
   }
   .padding-left-4-sm {
-    padding-left: 4px;
+    padding-inline-start: 4px;
   }
   .padding-left-8-sm {
-    padding-left: 8px;
+    padding-inline-start: 8px;
   }
   .padding-left-12-sm {
-    padding-left: 12px;
+    padding-inline-start: 12px;
   }
   .padding-left-16-sm {
-    padding-left: 16px;
+    padding-inline-start: 16px;
   }
   .padding-left-20-sm {
-    padding-left: 20px;
+    padding-inline-start: 20px;
   }
   .padding-left-24-sm {
-    padding-left: 24px;
+    padding-inline-start: 24px;
   }
   .padding-left-32-sm {
-    padding-left: 32px;
+    padding-inline-start: 32px;
   }
   .padding-left-40-sm {
-    padding-left: 40px;
+    padding-inline-start: 40px;
   }
   .padding-left-48-sm {
-    padding-left: 48px;
+    padding-inline-start: 48px;
   }
   .padding-left-60-sm {
-    padding-left: 60px;
+    padding-inline-start: 60px;
   }
   .padding-left-80-sm {
-    padding-left: 80px;
+    padding-inline-start: 80px;
   }
   .padding-left-100-sm {
-    padding-left: 100px;
+    padding-inline-start: 100px;
   }
   .padding-left-120-sm {
-    padding-left: 120px;
+    padding-inline-start: 120px;
   }
   .padding-left-140-sm {
-    padding-left: 140px;
+    padding-inline-start: 140px;
   }
 }
 @media (max-width: 576px) {
@@ -10762,68 +10559,52 @@ a:where(.a:not(.a-color-reset)),
     padding: 140px;
   }
   .padding-x-0-xs {
-    padding-left: 0px;
-    padding-right: 0px;
+    padding-inline: 0px;
   }
   .padding-x-2-xs {
-    padding-left: 2px;
-    padding-right: 2px;
+    padding-inline: 2px;
   }
   .padding-x-4-xs {
-    padding-left: 4px;
-    padding-right: 4px;
+    padding-inline: 4px;
   }
   .padding-x-8-xs {
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-inline: 8px;
   }
   .padding-x-12-xs {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-inline: 12px;
   }
   .padding-x-16-xs {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-inline: 16px;
   }
   .padding-x-20-xs {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-inline: 20px;
   }
   .padding-x-24-xs {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-inline: 24px;
   }
   .padding-x-32-xs {
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-inline: 32px;
   }
   .padding-x-40-xs {
-    padding-left: 40px;
-    padding-right: 40px;
+    padding-inline: 40px;
   }
   .padding-x-48-xs {
-    padding-left: 48px;
-    padding-right: 48px;
+    padding-inline: 48px;
   }
   .padding-x-60-xs {
-    padding-left: 60px;
-    padding-right: 60px;
+    padding-inline: 60px;
   }
   .padding-x-80-xs {
-    padding-left: 80px;
-    padding-right: 80px;
+    padding-inline: 80px;
   }
   .padding-x-100-xs {
-    padding-left: 100px;
-    padding-right: 100px;
+    padding-inline: 100px;
   }
   .padding-x-120-xs {
-    padding-left: 120px;
-    padding-right: 120px;
+    padding-inline: 120px;
   }
   .padding-x-140-xs {
-    padding-left: 140px;
-    padding-right: 140px;
+    padding-inline: 140px;
   }
   .padding-y-0-xs {
     padding-top: 0px;
@@ -10938,52 +10719,52 @@ a:where(.a:not(.a-color-reset)),
     padding-top: 140px;
   }
   .padding-right-0-xs {
-    padding-right: 0px;
+    padding-inline-end: 0px;
   }
   .padding-right-2-xs {
-    padding-right: 2px;
+    padding-inline-end: 2px;
   }
   .padding-right-4-xs {
-    padding-right: 4px;
+    padding-inline-end: 4px;
   }
   .padding-right-8-xs {
-    padding-right: 8px;
+    padding-inline-end: 8px;
   }
   .padding-right-12-xs {
-    padding-right: 12px;
+    padding-inline-end: 12px;
   }
   .padding-right-16-xs {
-    padding-right: 16px;
+    padding-inline-end: 16px;
   }
   .padding-right-20-xs {
-    padding-right: 20px;
+    padding-inline-end: 20px;
   }
   .padding-right-24-xs {
-    padding-right: 24px;
+    padding-inline-end: 24px;
   }
   .padding-right-32-xs {
-    padding-right: 32px;
+    padding-inline-end: 32px;
   }
   .padding-right-40-xs {
-    padding-right: 40px;
+    padding-inline-end: 40px;
   }
   .padding-right-48-xs {
-    padding-right: 48px;
+    padding-inline-end: 48px;
   }
   .padding-right-60-xs {
-    padding-right: 60px;
+    padding-inline-end: 60px;
   }
   .padding-right-80-xs {
-    padding-right: 80px;
+    padding-inline-end: 80px;
   }
   .padding-right-100-xs {
-    padding-right: 100px;
+    padding-inline-end: 100px;
   }
   .padding-right-120-xs {
-    padding-right: 120px;
+    padding-inline-end: 120px;
   }
   .padding-right-140-xs {
-    padding-right: 140px;
+    padding-inline-end: 140px;
   }
   .padding-bottom-0-xs {
     padding-bottom: 0px;
@@ -11034,56 +10815,56 @@ a:where(.a:not(.a-color-reset)),
     padding-bottom: 140px;
   }
   .padding-left-0-xs {
-    padding-left: 0px;
+    padding-inline-start: 0px;
   }
   .padding-left-2-xs {
-    padding-left: 2px;
+    padding-inline-start: 2px;
   }
   .padding-left-4-xs {
-    padding-left: 4px;
+    padding-inline-start: 4px;
   }
   .padding-left-8-xs {
-    padding-left: 8px;
+    padding-inline-start: 8px;
   }
   .padding-left-12-xs {
-    padding-left: 12px;
+    padding-inline-start: 12px;
   }
   .padding-left-16-xs {
-    padding-left: 16px;
+    padding-inline-start: 16px;
   }
   .padding-left-20-xs {
-    padding-left: 20px;
+    padding-inline-start: 20px;
   }
   .padding-left-24-xs {
-    padding-left: 24px;
+    padding-inline-start: 24px;
   }
   .padding-left-32-xs {
-    padding-left: 32px;
+    padding-inline-start: 32px;
   }
   .padding-left-40-xs {
-    padding-left: 40px;
+    padding-inline-start: 40px;
   }
   .padding-left-48-xs {
-    padding-left: 48px;
+    padding-inline-start: 48px;
   }
   .padding-left-60-xs {
-    padding-left: 60px;
+    padding-inline-start: 60px;
   }
   .padding-left-80-xs {
-    padding-left: 80px;
+    padding-inline-start: 80px;
   }
   .padding-left-100-xs {
-    padding-left: 100px;
+    padding-inline-start: 100px;
   }
   .padding-left-120-xs {
-    padding-left: 120px;
+    padding-inline-start: 120px;
   }
   .padding-left-140-xs {
-    padding-left: 140px;
+    padding-inline-start: 140px;
   }
 }
 .margin-right-n8 {
-  margin-right: -8px;
+  margin-inline-end: -8px;
 }
 
 .margin-top-n20 {
@@ -11091,15 +10872,13 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .margin-x-n24 {
-  margin-left: -24px;
-  margin-right: -24px;
+  margin-inline: -24px;
   scroll-padding-inline: 24px;
 }
 
 @media (max-width: 768px) {
   .margin-x-n24-sm {
-    margin-left: -24px;
-    margin-right: -24px;
+    margin-inline: -24px;
     scroll-padding-inline: 24px;
   }
 }
@@ -11909,7 +11688,7 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .text-left {
-  text-align: left;
+  text-align: start;
 }
 
 .text-center {
@@ -11917,7 +11696,7 @@ a:where(.a:not(.a-color-reset)),
 }
 
 .text-right {
-  text-align: right;
+  text-align: end;
 }
 
 .text-justify {
@@ -12035,13 +11814,13 @@ a:where(.a:not(.a-color-reset)),
     line-height: 16px;
   }
   .text-left-lg {
-    text-align: left;
+    text-align: start;
   }
   .text-center-lg {
     text-align: center;
   }
   .text-right-lg {
-    text-align: right;
+    text-align: end;
   }
   .text-justify-lg {
     text-align: justify;
@@ -12142,13 +11921,13 @@ a:where(.a:not(.a-color-reset)),
     line-height: 16px;
   }
   .text-left-md {
-    text-align: left;
+    text-align: start;
   }
   .text-center-md {
     text-align: center;
   }
   .text-right-md {
-    text-align: right;
+    text-align: end;
   }
   .text-justify-md {
     text-align: justify;
@@ -12249,13 +12028,13 @@ a:where(.a:not(.a-color-reset)),
     line-height: 16px;
   }
   .text-left-sm {
-    text-align: left;
+    text-align: start;
   }
   .text-center-sm {
     text-align: center;
   }
   .text-right-sm {
-    text-align: right;
+    text-align: end;
   }
   .text-justify-sm {
     text-align: justify;
@@ -12356,13 +12135,13 @@ a:where(.a:not(.a-color-reset)),
     line-height: 16px;
   }
   .text-left-xs {
-    text-align: left;
+    text-align: start;
   }
   .text-center-xs {
     text-align: center;
   }
   .text-right-xs {
-    text-align: right;
+    text-align: end;
   }
   .text-justify-xs {
     text-align: justify;

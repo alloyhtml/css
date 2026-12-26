@@ -39,7 +39,7 @@
   border: 1px solid var(--color-border-default, var(--color-light-3));
 }
 :where(.table-bordered th:not(:last-child), .table-bordered td:not(:last-child)) {
-  border-right: 1px solid var(--color-border-default, var(--color-light-3));
+  border-inline-end: 1px solid var(--color-border-default, var(--color-light-3));
 }
 
 // Striped: a faint wash of the text colour on odd rows, darker on light,
@@ -106,12 +106,12 @@
     justify-content: space-between;
     gap: 16px;
     margin-top: 8px;
-    text-align: right;
+    text-align: end;
   }
   :where(.table-stack-sm td[data-label])::before {
     content: attr(data-label);
     color: var(--color-text-muted);
-    text-align: left;
+    text-align: start;
   }
   .table-stack-sm tr:has(.expand-row:not([open])) > td[data-label] {
     display: none;

@@ -13,17 +13,17 @@
 
   // Edge offsets (must be used with position: absolute or fixed)
   .top-0#{$breakpoint} { top: 0; }
-  .right-0#{$breakpoint} { right: 0; }
+  .right-0#{$breakpoint} { inset-inline-end: 0; }
   .bottom-0#{$breakpoint} { bottom: 0; }
-  .left-0#{$breakpoint} { left: 0; }
+  .left-0#{$breakpoint} { inset-inline-start: 0; }
   .top-100#{$breakpoint} { top: 100%; }
-  .right-100#{$breakpoint} { right: 100%; }
+  .right-100#{$breakpoint} { inset-inline-end: 100%; }
   .bottom-100#{$breakpoint} { bottom: 100%; }
-  .left-100#{$breakpoint} { left: 100%; }
+  .left-100#{$breakpoint} { inset-inline-start: 100%; }
   .top-auto#{$breakpoint} { top: auto; }
-  .right-auto#{$breakpoint} { right: auto; }
+  .right-auto#{$breakpoint} { inset-inline-end: auto; }
   .bottom-auto#{$breakpoint} { bottom: auto; }
-  .left-auto#{$breakpoint} { left: auto; }
+  .left-auto#{$breakpoint} { inset-inline-start: auto; }
 
   // Centering utilities (must be used with position: absolute or fixed)
   // Horizontal centering
@@ -65,3 +65,11 @@
 .z-5 { z-index: 5; }
 .z-max { z-index: 2147483647; }
 .z-unset { z-index: unset; }
+
+// A link to a part of the page (#pricing) lands below a sticky header, not
+// under it. On when the page has a sticky header at the top (.sticky.top-0);
+// --scroll-offset is how far below the top it lands (80px: a 72px header
+// and a little room). Set it on <html> for a taller or shorter header.
+:root:has(.sticky.top-0) {
+  scroll-padding-top: var(--scroll-offset, 80px);
+}

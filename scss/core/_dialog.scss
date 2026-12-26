@@ -93,3 +93,17 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }
+
+// Right to left (dir="rtl"): the side panel docks to the left and slides in
+// from there.
+.dialog-end:dir(rtl) {
+  inset: 0 auto 0 calc(100% - 100vw);
+}
+.dialog-end:dir(rtl):not([open]) {
+  transform: translateX(-24px);
+}
+@starting-style {
+  .dialog-end[open]:dir(rtl) {
+    transform: translateX(-24px);
+  }
+}

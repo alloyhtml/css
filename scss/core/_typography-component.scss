@@ -40,14 +40,14 @@ h6 {
 
 // Lists
 ul, ol {
-  padding-left: 20px;
+  padding-inline-start: 20px;
   margin: 0;
 }
 // A list with no bullets and no indent. Here, before the utilities, so it
 // beats the rule above while padding and margin utilities still win.
 .ul-unstyled {
   list-style: none;
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 // Code. Inline code wraps with the sentence around it. A code block keeps
 // its lines as written and scrolls sideways when one is too long: wrapping
